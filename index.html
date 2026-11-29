@@ -166,6 +166,10 @@ svg.graf text{fill:var(--suave);font-size:11px;font-family:inherit}
 .reg-info dt{font-size:.74rem;color:var(--suave)}
 .reg-info dd{margin:2px 0 0;font-size:.95rem;font-weight:600;overflow-wrap:anywhere}
 .reg-info .l2{grid-column:1/-1}
+.reg-real{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.78rem;font-weight:400;color:var(--suave)}
+.reg-real b{color:var(--tinta);font-weight:600}
+.sel{padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:600;white-space:nowrap;color:#111}
+.sel.bom{background:#4cd37b}.sel.med{background:#ffd166}.sel.ruim{background:#ff7a70}.sel.nd{background:var(--faixa);color:var(--suave);border:1px solid var(--linha)}
 .kreal{border-color:var(--laranja)}
 .kpi small{display:block;margin-top:4px;font-size:.74rem;font-weight:400;color:var(--suave)}
 .real3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:6px}
@@ -1719,12 +1723,19 @@ var REGD = null, REGSEL = "";
 function topoDe(m) { var b = null; for (var k in m) if (b === null || m[k] > m[b]) b = k; return b; }
 function pct(v, t) { return (t ? v / t * 100 : 0).toFixed(1).replace(".", ",") + "%"; }
 
+var LIM_BOM = 8, LIM_MEDIO = 15; /* % de frete sobre o faturamento: até 8% compensa, até 15% atenção, acima disso margem apertada */
+function veredito(a) {
+  if (!a.n) return { t: "Sem vendas", c: "nd" };
+  if (!(a.frete > 0)) return { t: "Frete não configurado", c: "nd" };
+  var p = a.frete / a.fat * 100;
+  return p <= LIM_BOM ? { t: "Compensa", c: "bom" } : p <= LIM_MEDIO ? { t: "Atenção", c: "med" } : { t: "Margem apertada", c: "ruim" };
+}
 function regioes(L) {
   var A = {}, tot = 0;
-  Object.keys(REGS).forEach(function (k) { A[k] = { fat: 0, n: 0, un: 0, uf: {}, it: {}, pg: {} }; });
+  Object.keys(REGS).forEach(function (k) { A[k] = { fat: 0, frete: 0, n: 0, un: 0, uf: {}, it: {}, pg: {} }; });
   L.forEach(function (o) {
     var uf = String(o.estado || "").toUpperCase(), k = UF2R[uf]; if (!k) return;
-    var a = A[k]; a.fat += o.valor; a.n++; tot += o.valor;
+    var a = A[k]; a.fat += o.valor; a.frete += custoFrete(o); a.n++; tot += o.valor;
     a.uf[uf] = (a.uf[uf] || 0) + o.valor;
     var pg = o.pagamento || "Sem informação"; a.pg[pg] = (a.pg[pg] || 0) + 1;
     o.itens.forEach(function (i) { var nm = i.nome || i.ref || "Item"; a.un += i.qtd; a.it[nm] = (a.it[nm] || 0) + i.qtd; });
@@ -1752,7 +1763,8 @@ function regioes(L) {
   var max = Math.max.apply(null, ord.map(function (k) { return A[k].fat; })) || 1;
   var leg = "<ul class='reg-leg'>" + ord.map(function (k) {
     return "<li data-r='" + k + "' style='--c:" + REGS[k].cor + "'><i></i><span>" + REGS[k].nome + "</span><span>" + pct(A[k].fat, tot) + " <small>· " + BRL.format(A[k].fat) + "</small></span>" +
-      "<div class='barra'><i style='--w:" + Math.max(2, A[k].fat / max * 100).toFixed(1) + "%'></i></div></li>";
+      "<div class='barra'><i style='--w:" + Math.max(2, A[k].fat / max * 100).toFixed(1) + "%'></i></div>" +
+      "<div class='reg-real'><span>Real: <b>" + BRL.format(A[k].fat - A[k].frete) + "</b> <small>· frete " + pct(A[k].frete, A[k].fat) + "</small></span><span class='sel " + veredito(A[k]).c + "'>" + veredito(A[k]).t + "</span></div></li>";
   }).join("") + "</ul>";
 
  $("regioes").innerHTML = svg + "<div class='reg-info' id='regInfo'></div>" + leg;
@@ -1773,6 +1785,10 @@ function infoReg(k) {
     "<div><dt>Pedidos</dt><dd>" + NUM.format(a.n) + "</dd></div>" +
     "<div><dt>Unidades vendidas</dt><dd>" + NUM.format(a.un) + "</dd></div>" +
     "<div><dt>Ticket médio</dt><dd>" + BRL.format(a.fat / a.n) + "</dd></div>" +
+    "<div><dt>Faturamento real</dt><dd>" + BRL.format(a.fat - a.frete) + "</dd></div>" +
+    "<div><dt>Custo do frete</dt><dd>− " + BRL.format(a.frete) + " (" + pct(a.frete, a.fat) + ")</dd></div>" +
+    "<div><dt>Ficam de cada R$ 100</dt><dd>" + BRL.format(a.fat ? (a.fat - a.frete) / a.fat * 100 : 0) + "</dd></div>" +
+    "<div><dt>Vale vender para cá?</dt><dd>" + veredito(a).t + "</dd></div>" +
     "<div><dt>Estado líder</dt><dd>" + esc(ufs[0]) + " · " + BRL.format(a.uf[ufs[0]]) + "</dd></div>" +
     "<div><dt>Pagamento mais usado</dt><dd>" + esc(tp) + " · " + plural(a.pg[tp], "pedido", "pedidos") + "</dd></div>" +
     "<div class='l2'><dt>Item mais vendido</dt><dd>" + esc(ti) + " · " + NUM.format(a.it[ti]) + " un.</dd></div>" +
