@@ -181,6 +181,48 @@ svg.graf text{fill:var(--suave);font-size:11px;font-family:inherit}
 .fr-topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
 .fr-topo h2{margin:0;font-size:1.1rem}
 #freteSec form{max-width:720px}
+/* ===== diretoria ===== */
+:root{--s1:#c96a00;--s2:#5b5bc0}html[data-tema="escuro"]{--s1:#d17a00;--s2:#7d7dd6}
+.abas{flex-wrap:wrap}
+svg.graf .ant{fill:none;stroke:var(--suave);stroke-width:2;stroke-dasharray:5 4;vector-effect:non-scaling-stroke;pointer-events:none}
+.pm{margin:8px 0 0;font-size:.84rem;color:var(--suave)}.pm b{color:var(--tinta);font-weight:600}
+.dir-mes{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-size:.84rem;font-weight:600}
+.dir-mes select{min-height:44px;padding:0 18px;border:1px solid var(--linha);border-radius:999px;background:var(--faixa);font-size:16px;font-weight:600}
+#dirSec .kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+#dirSec .kpi:hover{transform:none;box-shadow:none}
+#dirSec .bloco .kpis{margin:0}#dirSec .kpis.duas{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+#dirSec .bloco .kpi{padding:16px 18px;border-radius:20px}
+#dirSec .grade{grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr))}
+.frases{margin:16px 0 0;padding-left:18px;display:grid;gap:6px;font-size:.92rem;line-height:1.5;color:var(--suave)}.frases b{color:var(--tinta);font-weight:600}
+svg.lin-g{display:block;max-width:100%;overflow:visible}
+svg.lin-g text{fill:var(--suave);font-size:11px;font-family:inherit}
+svg.lin-g .val-m{fill:var(--tinta);font-weight:600}
+svg.lin-g .grd{stroke:var(--linha);stroke-width:1}
+svg.lin-g polyline{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+svg.lin-g .real{stroke:var(--s1);stroke-width:3}svg.lin-g .proj{stroke:var(--s1);stroke-dasharray:6 5}
+svg.lin-g .ant{stroke:var(--s2)}svg.lin-g .nec{stroke:var(--tinta);stroke-dasharray:2 5}
+svg.lin-g .alvo{stroke:var(--tinta);stroke-width:1.5;stroke-dasharray:10 4}
+svg.lin-g .ponto{fill:var(--s1);stroke:var(--card);stroke-width:2}
+svg.lin-g .hit{fill:transparent}
+svg.lin-g .col-m{fill:var(--s1)}svg.lin-g .col-m.parc{opacity:.5}
+.chaves{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:.78rem;color:var(--suave)}.chaves span{display:flex;align-items:center;gap:7px}
+.chaves i{width:22px;height:0;margin:0;border-top:2px solid var(--tinta)}.chaves i.real{border-top:3px solid var(--s1)}.chaves i.proj{border-top:2px dashed var(--s1)}.chaves i.ant{border-color:var(--s2)}
+.chaves i.nec{border-top-style:dotted}.chaves i.alvo{border-top-style:dashed}.chaves i.col{width:12px;height:12px;border:0;border-radius:3px;background:var(--s1)}.chaves i.col.parc{opacity:.5}
+#dirSec details{margin-top:12px}#dirSec summary{cursor:pointer;font-size:.82rem;font-weight:600}
+.tab{overflow-x:auto;margin-top:12px}.tab table{width:100%;border-collapse:collapse;font-size:.82rem}
+.tab th,.tab td{padding:9px 10px;border-bottom:1px solid var(--linha);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tab th{font-size:.72rem;color:var(--suave);font-weight:600}.tab th:first-child,.tab td:first-child{text-align:left}
+#dirAbc td:first-child{white-space:normal;min-width:150px}
+.classe{display:inline-block;min-width:24px;padding:2px 8px;border-radius:99px;background:var(--faixa);border:1px solid var(--linha);text-align:center;font-weight:600}.classe.cA{background:var(--tinta);color:var(--card)}
+.total{margin:0 0 14px;font-size:.95rem;line-height:1.6}.total .d{font-size:1.05rem}
+.efeito{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin-top:14px;font-size:.88rem;font-weight:600}.efeito small,.mov small{display:block;font-size:.74rem;font-weight:400;color:var(--suave)}.efeito .d{font-size:.95rem}
+.eixo{grid-column:1/-1;position:relative;height:10px;border-radius:99px;background:var(--faixa)}.eixo:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--suave)}
+.eixo i{position:absolute;top:0;bottom:0;width:var(--w);left:50%;background:var(--ok);border-radius:0 4px 4px 0}.eixo i.down{left:auto;right:50%;background:var(--erro);border-radius:4px 0 0 4px}
+.mini{margin:0 0 8px;font-size:.8rem;color:var(--suave)}.mov{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.mov li{display:flex;justify-content:space-between;gap:12px;font-size:.86rem;font-weight:600}.mov li span{min-width:0;overflow-wrap:anywhere}.mov li.vazio{font-weight:400}
+.calor{display:grid;grid-template-columns:34px repeat(8,minmax(0,1fr));gap:2px;font-size:.72rem;color:var(--suave);align-items:center}
+.calor .ch{text-align:center}.calor .cel{display:grid;place-items:center;height:34px;border-radius:6px;background:color-mix(in srgb,var(--s1) var(--p),var(--faixa));color:var(--tinta);font-weight:600}
+@media(max-width:600px){#dirSec .bloco{padding:20px 16px}.tab th,.tab td{padding:8px 4px;font-size:.74rem}#dirMeses .tab :is(td,th):is(:nth-child(3),:nth-child(4),:nth-child(5)){display:none}#dirMeses .tab td:last-child{white-space:normal}#dirAbc .tab :is(td,th):nth-child(3){display:none}#dirAbc td:first-child{min-width:90px}}
 </style>
 </head>
 <body>
@@ -208,7 +250,7 @@ svg.graf text{fill:var(--suave);font-size:11px;font-family:inherit}
   </div>
   <div class="filtros filtros2" id="status" role="group" aria-label="Status dos pedidos">
     <span class="rot">Mostrar:</span>
-    <button type="button" class="chip" data-s="pend" data-l="Pagamento pendente" aria-pressed="true">Pagamento pendente</button>
+    <button type="button" class="chip" data-s="pend" data-l="Pagamento pendente" aria-pressed="false">Pagamento pendente</button>
     <button type="button" class="chip" data-s="janela" data-l="Janela de cancelamento" aria-pressed="true">Janela de cancelamento</button>
     <button type="button" class="chip" data-s="canc" data-l="Cancelados" aria-pressed="false">Cancelados</button>
     <button type="button" class="chip" data-s="inc" data-l="Incompletos" aria-pressed="false">Incompletos</button>
@@ -235,15 +277,15 @@ svg.graf text{fill:var(--suave);font-size:11px;font-family:inherit}
     </div>
     <div class="meta surge" id="meta" hidden></div>
     <div class="kpis surge">
-      <div class="kpi"><span>Faturamento <em class="d" id="d1"></em></span><b id="k1">0</b></div>
+      <div class="kpi"><span>Faturamento <em class="d" id="d1"></em></span><b id="k1">0</b><small id="k1s"></small></div>
       <div class="kpi"><span>Pedidos <em class="d" id="d2"></em></span><b id="k2">0</b></div>
       <div class="kpi"><span>Ticket médio <em class="d" id="d3"></em></span><b id="k3">0</b></div>
       <div class="kpi"><span>Unidades vendidas <em class="d" id="d4"></em></span><b id="k4">0</b></div>
-      <div class="kpi kreal"><span>Faturamento real <em class="d" id="d5"></em></span><b id="k5">0</b><small id="k5s"></small></div>
+      <div class="kpi kreal"><span>Faturamento após frete <em class="d" id="d5"></em></span><b id="k5">0</b><small id="k5s"></small></div>
     </div>
 <div class="grade">
       <section class="bloco larga" id="blocoReal">
-        <div class="bloco-topo"><h2>Faturamento real (depois do frete)</h2></div>
+        <div class="bloco-topo"><h2>Faturamento após frete</h2></div>
         <div id="realResumo"></div>
         <ol class="rank" id="realLista"></ol>
         <p class="leg" id="realNota"></p>
@@ -317,7 +359,7 @@ var METAS = { "2026-11": [25000, 0, 65000] };
   var MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
   var SEMANA = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
   var STATUS = { "canceled":"Cancelado","cancellation-requested":"Cancelamento solicitado","incomplete":"Incompleto","payment-pending":"Aguardando pagamento","payment-approved":"Pagamento aprovado","approve-payment":"Pagamento aprovado","ready-for-handling":"Pronto para preparo","handling":"Em preparo","invoice":"Faturando","invoiced":"Faturado","order-created":"Pedido criado","window-to-cancel":"Janela de cancelamento","waiting-for-seller-decision":"Aguardando vendedor","waiting-for-sellers-confirmation":"Aguardando vendedor","on-order-completed":"Concluído" };
-  var FORA = { "canceled":1, "cancellation-requested":1, "incomplete":1 };
+  var FORA = { "canceled":1, "cancellation-requested":1, "request-cancel":1, "cancel":1, "incomplete":1 };
   var BRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
   var CMP = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: 1 });
   var NUM = new Intl.NumberFormat("pt-BR");
@@ -370,8 +412,30 @@ var METAS = { "2026-11": [25000, 0, 65000] };
   function plural(n, a, b) { return NUM.format(n) + " " + (n === 1 ? a : b); }
 
   var base = [], P = "mes", ORD = "qtd", MET = "v", MAIS = false, LIM = 15, BUSCA = "", MIN = "", LINHAS = [];
-   var GRUPO = { "canceled":"canc", "cancellation-requested":"canc", "incomplete":"inc", "payment-pending":"pend", "window-to-cancel":"janela" };
-  var VER = { canc:false, inc:false, pend:true, janela:true };
+   var GRUPO = { "canceled":"canc", "cancellation-requested":"canc", "incomplete":"inc", "payment-pending":"pend", "window-to-cancel":"janela", "request-cancel":"canc", "cancel":"canc",
+    "order-created":"pend", "on-order-completed":"pend", "on-order-completed-ffm":"pend", "waiting-for-authorization":"pend", "order-accepted":"pend", "waiting-ffmt-authorization":"pend", "waiting-for-fulfillment":"pend", "waiting-for-mkt-authorization":"pend", "window-to-change-payment":"pend", "window-to-change-seller":"pend", "waiting-for-manual-authorization":"pend", "waiting-for-sellers-confirmation":"pend" };
+  var VER = { canc:false, inc:false, pend:false, janela:true };
+  /* pago = pagamento aprovado, não importa o que os botões "Mostrar" estejam exibindo */
+  function pago(o) { var g = GRUPO[o.status]; return !g || g === "janela"; }
+  /* projeção do mês pela média de cada dia da semana nas últimas 8 semanas (com menos de 4, média diária do mês) */
+  function projecao(h) {
+    var ini = soma(h, -56); if (ini < MIN) ini = MIN;
+    var ontem = soma(h, -1), n = difDias(ini, ontem) + 1, mes = h.slice(0, 7), dm = +h.slice(8);
+    var tot = new Date(Date.UTC(+h.slice(0, 4), +h.slice(5, 7), 0)).getUTCDate();
+    var occ = [0,0,0,0,0,0,0], sf = [0,0,0,0,0,0,0], feito = 0, hj = 0;
+    for (var d = ini; d <= ontem; d = soma(d, 1)) occ[dsem(d)]++;
+    base.forEach(function (o) {
+      if (!pago(o)) return;
+      if (o.dia >= ini && o.dia <= ontem) sf[dsem(o.dia)] += o.valor;
+      if (o.dia.slice(0, 7) === mes && o.dia <= h) { feito += o.valor; if (o.dia === h) hj += o.valor; }
+    });
+    var semana = n >= 28, md = feito / dm;
+    var esperado = function (d) { var w = dsem(d); return semana ? (occ[w] ? sf[w] / occ[w] : 0) : md; };
+    var acum = feito + (semana ? Math.max(0, esperado(h) - hj) : 0), dias = [];
+    if (dm === tot) dias.push({ d: dm, v: acum });
+    for (var k = dm + 1; k <= tot; k++) { acum += esperado(mes + "-" + String(k).padStart(2, "0")); dias.push({ d: k, v: acum }); }
+    return { proj: acum, dias: dias, semana: semana, semanas: Math.floor(n / 7) };
+  }
   function valido(o) { var g = GRUPO[o.status]; return g ? VER[g] : true; }
   function pctFrete(o) { var p = FRETE[String(o.estado || "").toUpperCase()]; return p > 0 ? p : 0; }
   function custoFrete(o) { return o.valor * pctFrete(o) / 100; }
@@ -521,17 +585,19 @@ proxF = t + 500 + Math.random() * 500;
     fogos();
   }
 
-  function meta(fat, h) {
+  function meta(h) {
     var k = h.slice(0, 7), m = metasDe(k), b = $("meta");
+    var doMes = base.filter(function (o) { return o.dia.slice(0, 7) === k && o.dia <= h; });
+    var fat = resumo(doMes.filter(pago)).fat, pend = doMes.filter(function (o) { return GRUPO[o.status] === "pend"; });
     if (P !== "mes" || !m) { b.hidden = true; return; }
     var L = [];
     m.forEach(function (v, i) { if (v > 0) L.push({ n: NOMESM[i], v: v }); });
     if (!L.length) { b.hidden = true; return; }
     var ult = L[L.length - 1], topo = Math.max(ult.v, fat);
     var dm = +h.slice(8), tot = new Date(+k.slice(0, 4), +k.slice(5, 7), 0).getDate(), rest = tot - dm;
-    var proj = fat / dm * tot, prox = null;
+    var pr = projecao(h), prox = null;
     for (var i = 0; i < L.length; i++) { if (fat < L[i].v) { prox = L[i]; break; } }
-    var linha = "Ritmo atual: projeção de <b>" + BRL.format(proj) + "</b> até o fim do mês. ";
+    var linha = (pr.semana ? "Pelo ritmo de cada dia da semana" : "Pela média diária do mês") + ": projeção de <b>" + BRL.format(pr.proj) + "</b> até o fim do mês. ";
     if (prox) {
       var falta = prox.v - fat;
       linha += "Faltam <b>" + BRL.format(falta) + "</b> para a " + prox.n + (rest > 0 ? ", cerca de <b>" + BRL.format(falta / rest) + "</b> por dia nos próximos " + rest + " dias." : ".");
@@ -541,7 +607,8 @@ proxF = t + 500 + Math.random() * 500;
     b.hidden = false;
     b.innerHTML = "<h2>Metas de " + MESES[+k.slice(5, 7) - 1] + "</h2><p class='grande'>" + BRL.format(fat) + "</p>" +
       "<div class='trilho'><i style='width:" + Math.min(100, fat / topo * 100) + "%'></i>" + marcas + "</div>" +
-      "<div class='legenda'>" + legenda + "</div><p class='proj'>" + linha + "</p>";
+      "<div class='legenda'>" + legenda + "</div><p class='proj'>" + linha + "</p>" +
+      (pend.length ? "<p class='pm'>Aguardando pagamento: <b>" + BRL.format(resumo(pend).fat) + "</b> (" + plural(pend.length, "pedido", "pedidos") + "), fora da meta.</p>" : "");
     if (fat >= ult.v) fogosUmaVez(k, ult.v);
   }
 
@@ -557,32 +624,41 @@ proxF = t + 500 + Math.random() * 500;
     if (ant) RA = resumo(base.filter(function (o) { return o.dia >= ant[0] && o.dia <= ant[1] && valido(o); }));
     $("rotulo").textContent = (i === f ? br(i, 1) : br(i, 1) + " a " + br(f, 1)) + " · " + plural(L.length, "pedido", "pedidos");
 
-    meta(R.fat, h);
+    meta(h);
     conta($("k1"), R.fat, BRL.format); conta($("k2"), R.n, function (v) { return NUM.format(Math.round(v)); });
     conta($("k3"), R.tk, BRL.format); conta($("k4"), R.un, function (v) { return NUM.format(Math.round(v)); });
 delta("d1", R.fat, RA && RA.fat); delta("d2", R.n, RA && RA.n); delta("d3", R.tk, RA && RA.tk); delta("d4", R.un, RA && RA.un);
     conta($("k5"), R.real, BRL.format); delta("d5", R.real, RA && RA.real);
     freteBloco(L, R);
+    var pd = VER.pend ? [] : T.filter(function (o) { return GRUPO[o.status] === "pend"; });
+    $("k1s").textContent = pd.length ? "Pendente: " + BRL.format(resumo(pd).fat) + " (fora do total)" : "";
 
     /* vendas por dia */
     var m = {}; L.forEach(function (o) { var x = m[o.dia] || (m[o.dia] = { v: 0, n: 0 }); x.v += o.valor; x.n++; });
     var seq = []; for (var d = i; d <= f && seq.length < 800; d = soma(d, 1)) seq.push(d);
     var vals = seq.map(function (s) { return m[s] ? m[s][MET] : 0; });
-    var mx = Math.max.apply(null, vals) || 1;
+    var antes = [];
+    if (ant) {
+      var ma = {}; base.forEach(function (o) { if (o.dia >= ant[0] && o.dia <= ant[1] && valido(o)) { var x = ma[o.dia] || (ma[o.dia] = { v: 0, n: 0 }); x.v += o.valor; x.n++; } });
+      for (var da = ant[0]; da <= ant[1] && antes.length < seq.length; da = soma(da, 1)) antes.push(ma[da] ? ma[da][MET] : 0);
+    }
+    var mx = Math.max.apply(null, vals.concat(antes)) || 1;
     if (!L.length) $("dias").innerHTML = "<p class='vazio'>Sem pedidos neste período.</p>";
     else {
-      var W = 640, H = 170, bw = W / seq.length, g = "", pts = [];
+      var W = 640, H = 170, bw = W / seq.length, g = "", pts = [], pa = [];
       seq.forEach(function (s, k) {
         var v = vals[k], hh = v ? Math.max(2, v / mx * H) : 0, x = k * bw;
         var t = SEMANA[dsem(s)].slice(0, 3) + " " + br(s) + " · " + (MET === "v" ? BRL.format(v) : plural(v, "pedido", "pedidos"));
+        if (k < antes.length) { t += " · antes " + (MET === "v" ? BRL.format(antes[k]) : NUM.format(antes[k])); pa.push((x + bw / 2).toFixed(1) + "," + (H - antes[k] / mx * H).toFixed(1)); }
         g += "<g><rect class='hit' data-t='" + t + "' x='" + x + "' y='0' width='" + bw + "' height='" + H + "'/><rect class='bar' x='" + (x + Math.min(1, bw * .12)) + "' y='" + (H - hh) + "' width='" + Math.max(1, bw * .76) + "' height='" + hh + "' rx='" + Math.min(3, bw / 3) + "' style='pointer-events:none'/></g>";
         var a = 0, c = 0; for (var q = Math.max(0, k - 6); q <= k; q++) { a += vals[q]; c++; }
         pts.push((x + bw / 2).toFixed(1) + "," + (H - a / c / mx * H).toFixed(1));
       });
       $("dias").innerHTML = "<svg class='graf' viewBox='0 0 " + W + " " + (H + 22) + "' role='img' aria-label='Vendas por dia'>" + g +
         (seq.length >= 10 ? "<polyline class='media' points='" + pts.join(" ") + "'/>" : "") +
+        (pa.length > 1 ? "<polyline class='ant' points='" + pa.join(" ") + "'/>" : "") +
         "<text x='0' y='" + (H + 16) + "'>" + br(seq[0]) + "</text><text x='" + W + "' y='" + (H + 16) + "' text-anchor='end'>" + br(seq[seq.length - 1]) + "</text></svg>" +
-        "<p class='leg'>" + (seq.length >= 10 ? "A linha roxa é a média móvel de 7 dias. " : "") + "Passe o mouse ou toque nas barras para ver o dia.</p>";
+        "<p class='leg'>" + (seq.length >= 10 ? "A linha contínua é a média móvel de 7 dias. " : "") + (pa.length > 1 ? "Período anterior (" + br(ant[0]) + " a " + br(ant[1]) + "): linha tracejada. " : "") + "Passe o mouse ou toque nas barras para ver o dia.</p>";
     }
 
     /* dias da semana (média por dia, para não favorecer quem aparece mais vezes no período) */
@@ -624,6 +700,7 @@ x.qtd += it.qtd; x.valor += it.qtd * it.preco;
       "Use os botões “Mostrar” para incluir ou tirar pedidos por status. Os dados vêm da VTEX e incluem dados pessoais dos clientes seguros por uma senha de 150 caracteres. Não compartilhe a tela nem a senha.";
        L.sort(function (a, b) { return new Date(b.data) - new Date(a.data); });
     LINHAS = L; LIM = 15; pedidos();
+    if ($("dirSec") && !$("dirSec").hidden) diretoria();
   }
   function idx(o) {
     var nm = neoDe(o) + "|" + maduDe(o);
@@ -658,7 +735,7 @@ it += (cnpj
       if (o.frete) it += "<li><span>Frete</span><b>" + BRL.format(o.frete) + "</b></li>";
 if (o.desconto) it += "<li><span>Descontos</span><b>− " + BRL.format(o.desconto) + "</b></li>";
       var pf = pctFrete(o);
-      if (pf > 0) it += "<li><span>Custo do frete (" + String(pf).replace(".", ",") + "%)</span><b>− " + BRL.format(custoFrete(o)) + "</b></li><li><span>Faturamento real</span><b>" + BRL.format(o.valor - custoFrete(o)) + "</b></li>";
+      if (pf > 0) it += "<li><span>Custo do frete (" + String(pf).replace(".", ",") + "%)</span><b>− " + BRL.format(custoFrete(o)) + "</b></li><li><span>Faturamento após frete</span><b>" + BRL.format(o.valor - custoFrete(o)) + "</b></li>";
       return "<details class='ped" + (FORA[o.status] ? " canc" : "") + "'><summary><span><b>" + esc(o.id) + "</b><small>" + data + (o.cliente ? " · " + esc(o.cliente) : "") + "</small></span><span class='p2'>" + esc(o.estado || "—") + "<small>" + esc((o.pagamento || "—") + (o.parcelas > 1 ? " em " + o.parcelas + "x" : "")) + "</small></span><span class='v'>" + BRL.format(o.valor) + "<small>" + esc(STATUS[o.status] || o.status) + "</small></span></summary><ul>" + it + "</ul></details>";
     }).join("") : "<p class='vazio'>Nenhum pedido encontrado.</p>";
     $("btnMais").hidden = R.length <= LIM;
@@ -668,7 +745,7 @@ if (o.desconto) it += "<li><span>Descontos</span><b>− " + BRL.format(o.descont
   function csv() {
     function t(s) { s = String(s == null ? "" : s); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }
     function n(v) { return (v || 0).toFixed(2).replace(".", ","); }
-     var l = ["Pedido;Data;Status;Estado;Pagamento;Parcelas;Cupom;Frete;Descontos;Valor;Itens;Cliente;Documento;Telefone;E-mail;Envio;Transportadora;Entrega estimada;Razão social;Nome fantasia;IE;CEP;Rua;Número;Complemento;Bairro;Cidade;ID Pagar.me;Pedido NEO;Pedido MAD.U;Custo frete %;Custo frete R$;Faturamento real"];
+     var l = ["Pedido;Data;Status;Estado;Pagamento;Parcelas;Cupom;Frete;Descontos;Valor;Itens;Cliente;Documento;Telefone;E-mail;Envio;Transportadora;Entrega estimada;Razão social;Nome fantasia;IE;CEP;Rua;Número;Complemento;Bairro;Cidade;ID Pagar.me;Pedido NEO;Pedido MAD.U;Custo frete %;Custo frete R$;Faturamento após frete"];
     pedidos.R.forEach(function (o) {
       l.push([t(o.id), t(new Date(o.data).toLocaleString("pt-BR", { timeZone: TZ })), t(STATUS[o.status] || o.status), t(o.estado), t(o.pagamento), (o.parcelas || 1), t(o.cupom), n(o.frete), n(o.desconto), n(o.valor),
         t(o.itens.map(function (x) { return x.qtd + "x " + (x.nome || x.ref); }).join(" | ")), t(o.cliente), t(o.documento), t(o.telefone), t(o.email), t(o.envio), t(o.transportadora), t(o.entrega ? br(ymd(o.entrega), 1) : ""), t(o.razaoSocial), t(o.nomeFantasia), t(o.ie), t(o.cep), t(o.rua), t(o.numero), t(o.complemento), t(o.bairro), t(o.cidade), t(o.pagarmeId), t(neoDe(o)), t(maduDe(o)), String(pctFrete(o)).replace(".", ","), n(custoFrete(o)), n(o.valor - custoFrete(o))].join(";"));
@@ -894,9 +971,9 @@ async function excel() {
     var fora = Object.keys(VER).filter(function (k) { return !VER[k]; }).map(function (k) { return NOMEST[k]; });
     var temFora = R.some(function (o) { return FORA[o.status]; });
     var gerado = new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: TZ });
-   var nota = "Fonte: VTEX e pedidos manuais · Faturamento real = valor do pedido − custo do frete (% por estado) · Gerado em " + gerado + " · " + (fora.length ? "Não inclui: " + fora.join(", ") : "Todos os status incluídos") + (BUSCA.trim() ? " · Busca: “" + BUSCA.trim() + "”" : "") + (temFora ? " · Cancelados e incompletos aparecem em cinza na aba Pedidos" : "");
+   var nota = "Fonte: VTEX e pedidos manuais · Faturamento após frete = valor do pedido − custo do frete (% por estado) · Gerado em " + gerado + " · " + (fora.length ? "Não inclui: " + fora.join(", ") : "Todos os status incluídos") + (BUSCA.trim() ? " · Busca: “" + BUSCA.trim() + "”" : "") + (temFora ? " · Cancelados e incompletos aparecem em cinza na aba Pedidos" : "");
     var kl = function (t) { return [[t, K.kl], ["", K.kl]]; };
-   var lab = [].concat(kl("FATURAMENTO BRUTO"), kl("FATURAMENTO REAL"), kl("PEDIDOS"), kl("TICKET MÉDIO"), kl("UNIDADES VENDIDAS"), kl("MELHOR DIA"));
+   var lab = [].concat(kl("FATURAMENTO BRUTO"), kl("FATURAMENTO APÓS FRETE"), kl("PEDIDOS"), kl("TICKET MÉDIO"), kl("UNIDADES VENDIDAS"), kl("MELHOR DIA"));
    var val = [[cent(res.fat), K.kdin], ["", K.kdin], [cent(res.real), K.kdin], ["", K.kdin], [res.n, K.kint], ["", K.kint], [cent(res.tk), K.kdin], ["", K.kdin], [res.un, K.kint], ["", K.kint], [melhor, K.ktxt], ["", K.ktxt]];
     var mer = []; ["A:B", "C:D", "E:F", "G:H", "I:J", "K:L"].forEach(function (p) { var a = p.split(":"); mer.push(a[0] + "5:" + a[1] + "5"); mer.push(a[0] + "6:" + a[1] + "6"); });
     var resumoX = xaba([
@@ -924,9 +1001,9 @@ var mes = mk.map(function (k, i) {
 });
 var E = [
   [["Evolução mensal", K.tit]],
-  [["Todos os meses da base, sem o filtro de período. Respeita os filtros de status. Faturamento real = valor do pedido − custo do frete.", K.sub]],
+  [["Todos os meses da base, sem o filtro de período. Respeita os filtros de status. Faturamento após frete = valor do pedido − custo do frete.", K.sub]],
   [],
-  ["Mês", "Pedidos", "Faturamento", "Faturamento real", "Ticket médio", "Unidades", "Variação do real"].map(function (h) { return [h, K.cab]; })
+  ["Mês", "Pedidos", "Faturamento", "Faturamento após frete", "Ticket médio", "Unidades", "Variação após frete"].map(function (h) { return [h, K.cab]; })
 ];
 mes.forEach(function (m) {
   E.push([[m.rot, K.txt], [m.n, K.int], [m.v, K.din], [m.real, K.din], [m.tk, K.din], [m.un, K.int],
@@ -936,14 +1013,14 @@ if (mes.some(function (m) { return m.parcial; })) { E.push([]); E.push([["* Mês
 var bm = argmax(mes.map(function (m) { return m.real; }));
 var bn = argmax(mes.map(function (m) { return m.n; }));
 var GM = mes.length ? [
-  { tipo: "col", aba: "Evolução mensal", r0: 5, titulo: bm >= 0 ? "Faturamento real por mês · melhor: " + mes[bm].rot.replace("*", "") + " (" + BRL.format(mes[bm].real) + ")" : "Faturamento real por mês", col: 0, colV: 3, cats: mes.map(function (m) { return m.rot; }), vals: mes.map(function (m) { return m.real; }), nome: "Faturamento real", fmt: RM, fmtEixo: ABREV, rotulos: mes.length <= 12, dest: bm },
+  { tipo: "col", aba: "Evolução mensal", r0: 5, titulo: bm >= 0 ? "Faturamento após frete por mês · melhor: " + mes[bm].rot.replace("*", "") + " (" + BRL.format(mes[bm].real) + ")" : "Faturamento após frete por mês", col: 0, colV: 3, cats: mes.map(function (m) { return m.rot; }), vals: mes.map(function (m) { return m.real; }), nome: "Faturamento após frete", fmt: RM, fmtEixo: ABREV, rotulos: mes.length <= 12, dest: bm },
   { tipo: "col", aba: "Evolução mensal", r0: 5, titulo: "Pedidos por mês", col: 0, colV: 1, cats: mes.map(function (m) { return m.rot; }), vals: mes.map(function (m) { return m.n; }), nome: "Pedidos", fmt: "#,##0", rotulos: mes.length <= 12, dest: bn }
 ] : [];
 var evolX = xaba(E, { cor: "FFA028", desenho: GM.length > 0, alt: { 1: 38, 4: 30 }, cf: mes.length ? [xbarras("D5:D" + (4 + mes.length), 1)] : null, larg: [14, 11, 18, 18, 16, 12, 22, 3, 9, 9, 9, 9, 9, 9, 9, 9, 9] });
 var anc2 = GM.map(function (g, i) { return i === 0 ? xancora(i, 8, 3, 17, 20, 0) : xancora(i, 8, 21, 17, 38, 0); });
 
     /* ---- aba Pedidos (cancelados e incompletos em cinza) ---- */
-    var cab = ["Pedido", "Data e hora", "Status", "Valor total", "Custo do frete", "Faturamento real", "Estado", "Cidade", "Pagamento", "Parcelas", "Cupom", "Unidades", "Itens do pedido", "Subtotal dos itens", "Frete", "Descontos", "Cliente", "Tipo de documento", "Documento", "Telefone", "E-mail", "CEP", "Rua", "Número", "Complemento", "Bairro", "Envio", "Transportadora", "Entrega estimada", "Pedido MAD.U", "Pedido NEO", "ID Pagar.me", "Razão social", "Nome fantasia", "Inscrição estadual"];
+    var cab = ["Pedido", "Data e hora", "Status", "Valor total", "Custo do frete", "Faturamento após frete", "Estado", "Cidade", "Pagamento", "Parcelas", "Cupom", "Unidades", "Itens do pedido", "Subtotal dos itens", "Frete", "Descontos", "Cliente", "Tipo de documento", "Documento", "Telefone", "E-mail", "CEP", "Rua", "Número", "Complemento", "Bairro", "Envio", "Transportadora", "Entrega estimada", "Pedido MAD.U", "Pedido NEO", "ID Pagar.me", "Razão social", "Nome fantasia", "Inscrição estadual"];
     var P = [cab.map(function (h) { return [h, K.cab]; })];
     R.forEach(function (o) {
       var cn = !!FORA[o.status], un = 0, sub = 0;
@@ -1010,265 +1087,6 @@ var anc2 = GM.map(function (g, i) { return i === 0 ? xancora(i, 8, 3, 17, 20, 0)
     alert(x.message === "zip" ? "Não foi possível carregar o gerador de Excel. Confira a internet e tente de novo." : "Não foi possível gerar o Excel (" + x.message + ").");
   }
   btn.disabled = false; btn.textContent = rotuloBtn;
-}
-/* ===== fim do Excel ===== */
-function xe(s) { return String(s == null ? "" : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-function colL(n) { var s = ""; n++; while (n > 0) { var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = (n - m - 1) / 26 | 0; } return s; }
-function serial(iso) {
-  if (!iso) return null;
-  var p = new Date(iso).toLocaleString("sv-SE", { timeZone: TZ }).match(/\d+/g);
-  if (!p || p.length < 6) return null;
-  return Date.UTC(+p[0], p[1] - 1, +p[2], +p[3], +p[4], +p[5]) / 864e5 + 25569;
-}
-var XS = { cab: 1, din: 2, dt: 3, int: 4, tit: 5, sub: 6, kl: 7, kdin: 8, kint: 9, neg: 12, ktxt: 13 };
-function xcel(r, c, v, s) {
-  var ref = colL(c) + r, st = s ? ' s="' + s + '"' : "";
-  if (v === null || v === undefined || v === "") return s ? '<c r="' + ref + '"' + st + '/>' : "";
-  if (typeof v === "number") return isFinite(v) ? '<c r="' + ref + '"' + st + '><v>' + v + '</v></c>' : "";
-  return '<c r="' + ref + '"' + st + ' t="inlineStr"><is><t xml:space="preserve">' + xe(v) + '</t></is></c>';
-}
-function xaba(linhas, o) {
-  o = o || {};
-  var x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">';
-  x += '<sheetPr>' + (o.cor ? '<tabColor rgb="FF' + o.cor + '"/>' : '') + '</sheetPr>';
-  x += '<sheetViews><sheetView workbookViewId="0"' + (o.semGrade ? ' showGridLines="0"' : '') + (o.sel ? ' tabSelected="1"' : '') + '>';
-  if (o.cong) x += '<pane ySplit="' + o.cong + '" topLeftCell="A' + (o.cong + 1) + '" activePane="bottomLeft" state="frozen"/>';
-  x += '</sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>';
-  if (o.larg) x += '<cols>' + o.larg.map(function (w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join("") + '</cols>';
-  x += '<sheetData>';
-  linhas.forEach(function (L, i) {
-    var r = i + 1, h = o.alt && o.alt[r];
-    x += '<row r="' + r + '"' + (h ? ' ht="' + h + '" customHeight="1"' : '') + '>';
-    L.forEach(function (c, j) { if (c === null || c === undefined) return; x += Array.isArray(c) ? xcel(r, j, c[0], c[1]) : xcel(r, j, c, 0); });
-    x += '</row>';
-  });
-  x += '</sheetData>';
-  if (o.filtro) x += '<autoFilter ref="' + o.filtro + '"/>';
-  if (o.merge && o.merge.length) x += '<mergeCells count="' + o.merge.length + '">' + o.merge.map(function (m) { return '<mergeCell ref="' + m + '"/>'; }).join("") + '</mergeCells>';
-  x += '<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/>';
-  if (o.desenho) x += '<drawing r:id="rId1"/>';
-  return x + '</worksheet>';
-}
-var XPAL = ["FFA028", "8282C8", "4CC38A", "4DABF7", "F783AC", "FFD166", "A0A0A0", "E8590C"];
-var XBASE = "'Base dos gráficos'!";
-function xref(c, r1, r2) { return XBASE + "$" + colL(c) + "$" + r1 + ":$" + colL(c) + "$" + r2; }
-function xTxt(a) { return '<c:strCache><c:ptCount val="' + a.length + '"/>' + a.map(function (v, i) { return '<c:pt idx="' + i + '"><c:v>' + xe(v) + '</c:v></c:pt>'; }).join("") + '</c:strCache>'; }
-function xNum(a, f) { return '<c:numCache><c:formatCode>' + xe(f) + '</c:formatCode><c:ptCount val="' + a.length + '"/>' + a.map(function (v, i) { return '<c:pt idx="' + i + '"><c:v>' + v + '</c:v></c:pt>'; }).join("") + '</c:numCache>'; }
-function xgraf(g) {
-  var r2 = g.cats.length + 1, pie = g.tipo === "pie", hz = g.tipo === "bar", fmt = g.fmt || "General";
-  var tx = '<c:tx><c:strRef><c:f>' + XBASE + '$' + colL(g.colV) + '$1</c:f>' + xTxt([g.nome]) + '</c:strRef></c:tx>';
-  var cat = '<c:cat><c:strRef><c:f>' + xref(g.col, 2, r2) + '</c:f>' + xTxt(g.cats) + '</c:strRef></c:cat>';
-  var val = '<c:val><c:numRef><c:f>' + xref(g.colV, 2, r2) + '</c:f>' + xNum(g.vals, fmt) + '</c:numRef></c:val>';
-  var rot = '<c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="900"/></a:pPr><a:endParaRPr lang="pt-BR"/></a:p></c:txPr>';
-  var plot;
-  if (pie) {
-    var pts = g.cats.map(function (_, i) { return '<c:dPt><c:idx val="' + i + '"/><c:bubble3D val="0"/><c:spPr><a:solidFill><a:srgbClr val="' + XPAL[i % XPAL.length] + '"/></a:solidFill></c:spPr></c:dPt>'; }).join("");
-    plot = '<c:pieChart><c:varyColors val="1"/><c:ser><c:idx val="0"/><c:order val="0"/>' + tx + pts +
-      '<c:dLbls><c:numFmt formatCode="0%" sourceLinked="0"/><c:spPr><a:noFill/></c:spPr>' + rot + '<c:dLblPos val="bestFit"/><c:showLegendKey val="0"/><c:showVal val="0"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="1"/><c:showBubbleSize val="0"/><c:showLeaderLines val="1"/></c:dLbls>' +
-      cat + val + '</c:ser><c:firstSliceAng val="0"/></c:pieChart>';
-  } else {
-    var dl = g.rotulos ? '<c:dLbls><c:numFmt formatCode="' + xe(fmt) + '" sourceLinked="0"/><c:spPr><a:noFill/></c:spPr>' + rot + '<c:dLblPos val="outEnd"/><c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls>' : '';
-    plot = '<c:barChart><c:barDir val="' + (hz ? 'bar' : 'col') + '"/><c:grouping val="clustered"/><c:varyColors val="0"/><c:ser><c:idx val="0"/><c:order val="0"/>' + tx +
-      '<c:spPr><a:solidFill><a:srgbClr val="FFA028"/></a:solidFill></c:spPr><c:invertIfNegative val="0"/>' + dl + cat + val +
-      '</c:ser><c:gapWidth val="' + (g.cats.length > 40 ? 20 : 60) + '"/><c:axId val="111"/><c:axId val="112"/></c:barChart>' +
-      '<c:catAx><c:axId val="111"/><c:scaling><c:orientation val="' + (hz ? 'maxMin' : 'minMax') + '"/></c:scaling><c:delete val="0"/><c:axPos val="' + (hz ? 'l' : 'b') + '"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/>' + rot + '<c:crossAx val="112"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx>' +
-      '<c:valAx><c:axId val="112"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="' + (hz ? 'b' : 'l') + '"/><c:majorGridlines><c:spPr><a:ln w="6350"><a:solidFill><a:srgbClr val="E3E3E3"/></a:solidFill></a:ln></c:spPr></c:majorGridlines><c:numFmt formatCode="' + xe(fmt) + '" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/>' + rot + '<c:crossAx val="111"/><c:crosses val="' + (hz ? 'max' : 'autoZero') + '"/><c:crossBetween val="between"/></c:valAx>';
-  }
-  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><c:roundedCorners val="0"/><c:chart><c:title><c:tx><c:rich><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="1300" b="1"/></a:pPr><a:r><a:rPr lang="pt-BR" sz="1300" b="1"/><a:t>' + xe(g.titulo) + '</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/></c:title><c:autoTitleDeleted val="0"/><c:plotArea><c:layout/>' + plot + '</c:plotArea>' +
-    (pie ? '<c:legend><c:legendPos val="r"/><c:overlay val="0"/></c:legend>' : '') +
-    '<c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart><c:spPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:ln w="9525"><a:solidFill><a:srgbClr val="E3E3E3"/></a:solidFill></a:ln></c:spPr></c:chartSpace>';
-}
-function xancora(i, c1, r1, c2, r2, off) {
-  return '<xdr:twoCellAnchor><xdr:from><xdr:col>' + c1 + '</xdr:col><xdr:colOff>' + (off || 0) + '</xdr:colOff><xdr:row>' + r1 + '</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:to><xdr:col>' + c2 + '</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>' + r2 + '</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to>' +
-    '<xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr id="' + (i + 2) + '" name="Gráfico ' + (i + 1) + '"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr><xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" r:id="rId' + (i + 1) + '"/></a:graphicData></a:graphic></xdr:graphicFrame><xdr:clientData/></xdr:twoCellAnchor>';
-}
-var XESTILOS = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
-  '<numFmts count="5"><numFmt numFmtId="164" formatCode="&quot;R$&quot; #,##0.00"/><numFmt numFmtId="165" formatCode="dd/mm/yyyy hh:mm"/><numFmt numFmtId="166" formatCode="dd/mm/yyyy"/><numFmt numFmtId="167" formatCode="0.0%"/><numFmt numFmtId="168" formatCode="#,##0"/></numFmts>' +
-  '<fonts count="6"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FF111111"/><name val="Calibri"/></font><font><b/><sz val="18"/><color rgb="FF111111"/><name val="Calibri"/></font><font><b/><sz val="10"/><color rgb="FF6B5B45"/><name val="Calibri"/></font><font><b/><sz val="15"/><color rgb="FF111111"/><name val="Calibri"/></font><font><sz val="10"/><color rgb="FF6B5B45"/><name val="Calibri"/></font></fonts>' +
-  '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFA028"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFF4E3"/><bgColor indexed="64"/></patternFill></fill></fills>' +
-  '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFE0C9A6"/></left><right style="thin"><color rgb="FFE0C9A6"/></right><top style="thin"><color rgb="FFE0C9A6"/></top><bottom style="thin"><color rgb="FFE0C9A6"/></bottom><diagonal/></border></borders>' +
-  '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
-  '<cellXfs count="14">' +
-  '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
-  '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
-  '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
-  '<xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
-  '<xf numFmtId="168" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
-  '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
-  '<xf numFmtId="0" fontId="5" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
-  '<xf numFmtId="0" fontId="3" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
-  '<xf numFmtId="164" fontId="4" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
-  '<xf numFmtId="168" fontId="4" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
-  '<xf numFmtId="166" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
-  '<xf numFmtId="167" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
-  '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
-  '<xf numFmtId="0" fontId="1" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
-  '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
-
-async function excel() {
-  var R = pedidos.R || [], btn = $("btnXls");
-  if (!R.length) { alert("Não há pedidos neste período para exportar."); return; }
-  var rotulo = btn.textContent;
-  btn.disabled = true; btn.textContent = "Gerando…";
-  try {
-    var JSZ = await carregaZip();
-    var RS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
-    var desc = function (a, b) { return b.v - a.v; };
-    var trunca = function (s) { s = String(s || ""); return s.length > 45 ? s.slice(0, 44) + "…" : s; };
-
-    /* ---- cálculos ---- */
-    var iv = intervalo(), seq = [];
-    for (var d = iv[0]; d <= iv[1] && seq.length < 800; d = soma(d, 1)) seq.push(d);
-    var res = resumo(R), pd = {};
-    R.forEach(function (o) { var x = pd[o.dia] || (pd[o.dia] = { v: 0, n: 0 }); x.v += o.valor; x.n++; });
-    var ano = seq.length > 330;
-    var dias = seq.map(function (s) { var x = pd[s] || { v: 0, n: 0 }; return [br(s, ano), cent(x.v), x.n]; });
-
-    var occ = [0, 0, 0, 0, 0, 0, 0], sf = [0, 0, 0, 0, 0, 0, 0], sn = [0, 0, 0, 0, 0, 0, 0];
-    seq.forEach(function (s) { occ[dsem(s)]++; });
-    R.forEach(function (o) { var w = dsem(o.dia); sf[w] += o.valor; sn[w]++; });
-    var sem = [1, 2, 3, 4, 5, 6, 0].map(function (w) { return [SEMANA[w], cent(occ[w] ? sf[w] / occ[w] : 0), sn[w], cent(sn[w] ? sf[w] / sn[w] : 0)]; });
-
-    var mp = {};
-    R.forEach(function (o) { o.itens.forEach(function (it) {
-      var k = it.ref || it.nome, x = mp[k] || (mp[k] = { nome: it.nome || it.ref, ref: it.ref || "", qtd: 0, valor: 0 });
-      x.qtd += it.qtd; x.valor += it.qtd * it.preco;
-    }); });
-    var itens = Object.keys(mp).map(function (k) { return mp[k]; }).sort(function (a, b) { return b.qtd - a.qtd; });
-    var totItens = itens.reduce(function (s, x) { return s + x.valor; }, 0);
-
-    var est = agrupar(R, function (o) { return o.estado || "Sem informação"; });
-    var pg = agrupar(R, function (o) { return o.pagamento || "Sem informação"; });
-    if (pg.length > 7) {
-      var out = pg.slice(6).reduce(function (a, x) { return { v: a.v + x.v, n: a.n + x.n }; }, { v: 0, n: 0 });
-      pg = pg.slice(0, 6).concat([{ k: "Outros", v: out.v, n: out.n }]);
-    }
-    var rg = {};
-    R.forEach(function (o) { var k = UF2R[String(o.estado || "").toUpperCase()]; if (!k) return; var x = rg[k] || (rg[k] = { v: 0, n: 0 }); x.v += o.valor; x.n++; });
-    var regs = Object.keys(rg).map(function (k) { return { k: REGS[k].nome, v: rg[k].v, n: rg[k].n }; }).sort(desc);
-
-    /* ---- aba Base dos gráficos ---- */
-    var B = [];
-    function put(r, c, v, s) { (B[r] = B[r] || [])[c] = s ? [v, s] : v; }
-    function bloco(c0, cab, linhas, e) {
-      cab.forEach(function (h, k) { put(0, c0 + k, h, XS.cab); });
-      linhas.forEach(function (L, i) { L.forEach(function (v, k) { put(i + 1, c0 + k, v, e[k]); }); });
-    }
-    var top10 = itens.slice(0, 10).map(function (x) { return [trunca(x.nome), x.qtd, cent(x.valor)]; });
-    var estT = est.slice(0, 10).map(function (x) { return [x.k, cent(x.v), x.n]; });
-    var pgT = pg.map(function (x) { return [x.k, cent(x.v), x.n]; });
-    var rgT = regs.map(function (x) { return [x.k, cent(x.v), x.n]; });
-    bloco(0, ["Dia", "Faturamento", "Pedidos"], dias, [0, XS.din, XS.int]);
-    bloco(4, ["Dia da semana", "Faturamento médio por dia", "Pedidos", "Ticket médio"], sem, [0, XS.din, XS.int, XS.din]);
-    bloco(9, ["Item", "Unidades", "Faturamento"], top10, [0, XS.int, XS.din]);
-    bloco(13, ["Estado", "Faturamento", "Pedidos"], estT, [0, XS.din, XS.int]);
-    bloco(17, ["Pagamento", "Faturamento", "Pedidos"], pgT, [0, XS.din, XS.int]);
-    bloco(21, ["Região", "Faturamento", "Pedidos"], rgT, [0, XS.din, XS.int]);
-    var larB = []; for (var q = 0; q < 24; q++) larB.push([4, 8, 12, 16, 20].indexOf(q) > -1 ? 22 : ([3, 7, 12, 16, 20].indexOf(q) > -1 ? 3 : 16));
-    larB[9] = 40; larB[8] = 3; larB[12] = 3; larB[16] = 3; larB[20] = 3; larB[3] = 3; larB[4] = 18; larB[13] = 14; larB[17] = 20; larB[21] = 16;
-
-    /* ---- gráficos ---- */
-    var RM = '"R$" #,##0';
-    function col(L, k) { return L.map(function (r) { return r[k]; }); }
-    var G = [
-      { tipo: "col", titulo: "Faturamento por dia", col: 0, colV: 1, cats: col(dias, 0), vals: col(dias, 1), nome: "Faturamento", fmt: RM },
-      { tipo: "col", titulo: "Pedidos por dia", col: 0, colV: 2, cats: col(dias, 0), vals: col(dias, 2), nome: "Pedidos", fmt: "0" },
-      { tipo: "col", titulo: "Faturamento médio por dia da semana", col: 4, colV: 5, cats: col(sem, 0), vals: col(sem, 1), nome: "Faturamento médio por dia", fmt: RM, rotulos: true },
-      { tipo: "bar", titulo: "Top 10 itens mais vendidos (unidades)", col: 9, colV: 10, cats: col(top10, 0), vals: col(top10, 1), nome: "Unidades", fmt: "#,##0", rotulos: true },
-      { tipo: "bar", titulo: "Faturamento por estado (top 10)", col: 13, colV: 14, cats: col(estT, 0), vals: col(estT, 1), nome: "Faturamento", fmt: RM, rotulos: true },
-      { tipo: "pie", titulo: "Formas de pagamento (faturamento)", col: 17, colV: 18, cats: col(pgT, 0), vals: col(pgT, 1), nome: "Faturamento", fmt: RM },
-      { tipo: "pie", titulo: "Faturamento por região", col: 21, colV: 22, cats: col(rgT, 0), vals: col(rgT, 1), nome: "Faturamento", fmt: RM }
-    ].filter(function (g) { return g.cats.length > 0; });
-
-    /* ---- aba Resumo ---- */
-    var melhor = "—";
-    if (dias.length) {
-      var bi = 0; dias.forEach(function (x, i) { if (x[1] > dias[bi][1]) bi = i; });
-      if (dias[bi][1] > 0) melhor = SEMANA[dsem(seq[bi])].slice(0, 3) + " " + br(seq[bi]) + " · " + BRL.format(dias[bi][1]);
-    }
-    var lider = est.length ? est[0].k + " · " + BRL.format(est[0].v) : "—";
-    var NOMEST = { canc: "Cancelados", inc: "Incompletos", pend: "Pagamento pendente", janela: "Janela de cancelamento" };
-    var fora = Object.keys(VER).filter(function (k) { return !VER[k]; }).map(function (k) { return NOMEST[k]; });
-    var gerado = new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: TZ });
-    var nota = "Gerado em " + gerado + " · " + (fora.length ? "Não inclui: " + fora.join(", ") : "Todos os status incluídos") + (BUSCA.trim() ? " · Busca: “" + BUSCA.trim() + "”" : "");
-    var K = XS;
-    var lab = [["Faturamento", K.kl], ["", K.kl], ["Pedidos", K.kl], ["", K.kl], ["Ticket médio", K.kl], ["", K.kl], ["Unidades vendidas", K.kl], ["", K.kl], ["Melhor dia", K.kl], ["", K.kl], ["Estado líder", K.kl], ["", K.kl]];
-    var val = [[cent(res.fat), K.kdin], ["", K.kdin], [res.n, K.kint], ["", K.kint], [cent(res.tk), K.kdin], ["", K.kdin], [res.un, K.kint], ["", K.kint], [melhor, K.ktxt], ["", K.ktxt], [lider, K.ktxt], ["", K.ktxt]];
-    var mer = []; ["A:B", "C:D", "E:F", "G:H", "I:J", "K:L"].forEach(function (p) { var a = p.split(":"); mer.push(a[0] + "5:" + a[1] + "5"); mer.push(a[0] + "6:" + a[1] + "6"); });
-    var resumo1 = xaba([
-      [["MAD.U · Pedidos", K.tit]],
-      [[$("rotulo").textContent, K.sub]],
-      [[nota, K.sub]],
-      [],
-      lab, val,
-      [["Os gráficos abaixo usam os dados da aba “Base dos gráficos” e podem ser editados no Excel.", K.sub]]
-    ], { cor: "FFA028", semGrade: true, sel: true, desenho: true, merge: mer, alt: { 1: 30, 5: 22, 6: 34 }, larg: [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12] });
-
-    var drawing = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="' + RS + '">';
-    G.forEach(function (g, i) {
-      if (i === 0) drawing += xancora(i, 0, 8, 12, 26, 0);
-      else { var j = i - 1, r1 = 27 + 19 * Math.floor(j / 2); drawing += j % 2 === 0 ? xancora(i, 0, r1, 6, r1 + 18, 0) : xancora(i, 6, r1, 12, r1 + 18, 76200); }
-    });
-    drawing += '</xdr:wsDr>';
-
-    /* ---- aba Pedidos ---- */
-    var cab = ["Pedido", "Data e hora", "Status", "Valor total", "Estado", "Cidade", "Pagamento", "Parcelas", "Cupom", "Unidades", "Itens do pedido", "Subtotal dos itens", "Frete", "Descontos", "Cliente", "Tipo de documento", "Documento", "Telefone", "E-mail", "CEP", "Rua", "Número", "Complemento", "Bairro", "Envio", "Transportadora", "Entrega estimada", "Pedido MAD.U", "Pedido NEO", "ID Pagar.me", "Razão social", "Nome fantasia", "Inscrição estadual"];
-    var P = [cab.map(function (h) { return [h, K.cab]; })];
-    R.forEach(function (o) {
-      var un = 0, sub = 0;
-      o.itens.forEach(function (i) { un += i.qtd; sub += i.qtd * i.preco; });
-      P.push([o.id, [serial(o.data), K.dt], STATUS[o.status] || o.status, [cent(o.valor), K.din], o.estado, o.cidade, o.pagamento, o.parcelas || 1, o.cupom, un,
-        o.itens.map(function (x) { return x.qtd + "× " + (x.nome || x.ref); }).join(" | "), [cent(sub), K.din], [cent(o.frete || 0), K.din], [cent(o.desconto || 0), K.din],
-        o.cliente, o.tipoDoc, o.documento, o.telefone, o.email, o.cep, o.rua, o.numero, o.complemento, o.bairro, o.envio, o.transportadora,
-        o.entrega ? [serial(o.entrega), 10] : null, maduDe(o), neoDe(o), o.pagarmeId, o.razaoSocial, o.nomeFantasia, o.ie]);
-    });
-    var pedidosX = xaba(P, { cor: "111111", cong: 1, filtro: "A1:" + colL(cab.length - 1) + P.length, alt: { 1: 32 },
-      larg: [22, 17, 24, 15, 9, 18, 18, 9, 14, 10, 60, 17, 12, 14, 26, 12, 18, 16, 28, 11, 30, 9, 16, 18, 14, 16, 16, 14, 14, 22, 26, 22, 18] });
-
-    /* ---- aba Itens vendidos ---- */
-    var I = [["#", "Item", "Ref./SKU", "Unidades", "Faturamento", "Preço médio", "% do faturamento"].map(function (h) { return [h, K.cab]; })];
-    itens.forEach(function (x, i) {
-      I.push([i + 1, x.nome, x.ref, [x.qtd, K.int], [cent(x.valor), K.din], [cent(x.qtd ? x.valor / x.qtd : 0), K.din], [totItens ? x.valor / totItens : 0, 11]]);
-    });
-    var itensX = xaba(I, { cor: "8282C8", cong: 1, filtro: "A1:G" + I.length, alt: { 1: 28 }, larg: [6, 60, 16, 12, 17, 15, 17] });
-    var baseX = xaba(B, { cor: "A0A0A0", cong: 1, larg: larB, alt: { 1: 32 } });
-
-    /* ---- empacota ---- */
-    var CT = "application/vnd.openxmlformats-officedocument.";
-    var ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
-      '<Override PartName="/xl/workbook.xml" ContentType="' + CT + 'spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="' + CT + 'spreadsheetml.styles+xml"/>' +
-      [1, 2, 3, 4].map(function (n) { return '<Override PartName="/xl/worksheets/sheet' + n + '.xml" ContentType="' + CT + 'spreadsheetml.worksheet+xml"/>'; }).join("") +
-      '<Override PartName="/xl/drawings/drawing1.xml" ContentType="' + CT + 'drawing+xml"/>' +
-      G.map(function (_, i) { return '<Override PartName="/xl/charts/chart' + (i + 1) + '.xml" ContentType="' + CT + 'drawingml.chart+xml"/>'; }).join("") + '</Types>';
-    var head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
-    var rels = function (L) { return head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + L.map(function (r) { return '<Relationship Id="' + r[0] + '" Type="' + RS + '/' + r[1] + '" Target="' + r[2] + '"/>'; }).join("") + '</Relationships>'; };
-    var wb = head + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="' + RS + '"><bookViews><workbookView/></bookViews><sheets><sheet name="Resumo" sheetId="1" r:id="rId1"/><sheet name="Pedidos" sheetId="2" r:id="rId2"/><sheet name="Itens vendidos" sheetId="3" r:id="rId3"/><sheet name="Base dos gráficos" sheetId="4" r:id="rId4"/></sheets></workbook>';
-
-    var z = new JSZ();
-    z.file("[Content_Types].xml", ct);
-    z.file("_rels/.rels", rels([["rId1", "officeDocument", "xl/workbook.xml"]]));
-    z.file("xl/workbook.xml", wb);
-    z.file("xl/_rels/workbook.xml.rels", rels([["rId1", "worksheet", "worksheets/sheet1.xml"], ["rId2", "worksheet", "worksheets/sheet2.xml"], ["rId3", "worksheet", "worksheets/sheet3.xml"], ["rId4", "worksheet", "worksheets/sheet4.xml"], ["rId5", "styles", "styles.xml"]]));
-    z.file("xl/styles.xml", XESTILOS);
-    z.file("xl/worksheets/sheet1.xml", resumo1);
-    z.file("xl/worksheets/_rels/sheet1.xml.rels", rels([["rId1", "drawing", "../drawings/drawing1.xml"]]));
-    z.file("xl/worksheets/sheet2.xml", pedidosX);
-    z.file("xl/worksheets/sheet3.xml", itensX);
-    z.file("xl/worksheets/sheet4.xml", baseX);
-    z.file("xl/drawings/drawing1.xml", drawing);
-    z.file("xl/drawings/_rels/drawing1.xml.rels", rels(G.map(function (_, i) { return ["rId" + (i + 1), "chart", "../charts/chart" + (i + 1) + ".xml"]; })));
-    G.forEach(function (g, i) { z.file("xl/charts/chart" + (i + 1) + ".xml", xgraf(g)); });
-
-    var blob = await z.generateAsync({ type: "blob", compression: "DEFLATE", mimeType: CT + "spreadsheetml.sheet" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "pedidos-madu-" + hoje() + ".xlsx";
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-  } catch (x) {
-    alert(x.message === "zip" ? "Não foi possível carregar o gerador de Excel. Confira a internet e tente de novo." : "Não foi possível gerar o Excel (" + x.message + ").");
-  }
-  btn.disabled = false; btn.textContent = rotulo;
 }
 /* ===== fim do Excel ===== */
 
@@ -1343,7 +1161,7 @@ function neoDe(o) { return NEO[o.id] || o.neo || ""; }
   var mainEl = document.querySelector("main");
   var nav = document.createElement("nav");
   nav.className = "abas"; nav.id = "abas"; nav.hidden = true; nav.setAttribute("aria-label", "Seções");
-  nav.innerHTML = '<button type="button" class="chip" data-a="painel" aria-pressed="true">Painel</button><button type="button" class="chip" data-a="man" aria-pressed="false">Pedido manual</button><button type="button" class="chip" data-a="metas" aria-pressed="false">Metas</button><button type="button" class="chip" data-a="frete" aria-pressed="false">Frete real</button>';
+  nav.innerHTML = '<button type="button" class="chip" data-a="painel" aria-pressed="true">Painel</button><button type="button" class="chip" data-a="dir" aria-pressed="false">Diretoria</button><button type="button" class="chip" data-a="man" aria-pressed="false">Pedido manual</button><button type="button" class="chip" data-a="metas" aria-pressed="false">Metas</button><button type="button" class="chip" data-a="frete" aria-pressed="false">Frete real</button>';
   mainEl.prepend(nav);
   var sec = document.createElement("section");
   sec.id = "manual"; sec.hidden = true;
@@ -1536,10 +1354,11 @@ function totalMan() {
 
   $("abas").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
-var man = b.dataset.a === "man", mt = b.dataset.a === "metas", fr = b.dataset.a === "frete";
+var man = b.dataset.a === "man", mt = b.dataset.a === "metas", fr = b.dataset.a === "frete", di = b.dataset.a === "dir";
     [].forEach.call($("abas").querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-$("painel").hidden = man || mt || fr; $("barraF").hidden = man || mt || fr; $("manual").hidden = !man; $("metasSec").hidden = !mt; $("freteSec").hidden = !fr;
+$("painel").hidden = man || mt || fr || di; $("barraF").hidden = man || mt || fr || di; $("dirSec").hidden = !di; $("tip").hidden = true; $("manual").hidden = !man; $("metasSec").hidden = !mt; $("freteSec").hidden = !fr;
 if (mt) pintaMetas();
+    if (di) { dirW = innerWidth; diretoria(); }
     if (fr) pintaFrete();
     if (man) { pintaToken(); $("mData").max = hoje(); if (!$("mData").value) $("mData").value = hoje(); }
     window.scrollTo(0, 0);
@@ -1764,7 +1583,7 @@ function regioes(L) {
   var leg = "<ul class='reg-leg'>" + ord.map(function (k) {
     return "<li data-r='" + k + "' style='--c:" + REGS[k].cor + "'><i></i><span>" + REGS[k].nome + "</span><span>" + pct(A[k].fat, tot) + " <small>· " + BRL.format(A[k].fat) + "</small></span>" +
       "<div class='barra'><i style='--w:" + Math.max(2, A[k].fat / max * 100).toFixed(1) + "%'></i></div>" +
-      "<div class='reg-real'><span>Real: <b>" + BRL.format(A[k].fat - A[k].frete) + "</b> <small>· frete " + pct(A[k].frete, A[k].fat) + "</small></span><span class='sel " + veredito(A[k]).c + "'>" + veredito(A[k]).t + "</span></div></li>";
+      "<div class='reg-real'><span>Após frete: <b>" + BRL.format(A[k].fat - A[k].frete) + "</b> <small>· frete " + pct(A[k].frete, A[k].fat) + "</small></span><span class='sel " + veredito(A[k]).c + "'>" + veredito(A[k]).t + "</span></div></li>";
   }).join("") + "</ul>";
 
  $("regioes").innerHTML = svg + "<div class='reg-info' id='regInfo'></div>" + leg;
@@ -1785,7 +1604,7 @@ function infoReg(k) {
     "<div><dt>Pedidos</dt><dd>" + NUM.format(a.n) + "</dd></div>" +
     "<div><dt>Unidades vendidas</dt><dd>" + NUM.format(a.un) + "</dd></div>" +
     "<div><dt>Ticket médio</dt><dd>" + BRL.format(a.fat / a.n) + "</dd></div>" +
-    "<div><dt>Faturamento real</dt><dd>" + BRL.format(a.fat - a.frete) + "</dd></div>" +
+    "<div><dt>Faturamento após frete</dt><dd>" + BRL.format(a.fat - a.frete) + "</dd></div>" +
     "<div><dt>Custo do frete</dt><dd>− " + BRL.format(a.frete) + " (" + pct(a.frete, a.fat) + ")</dd></div>" +
     "<div><dt>Ficam de cada R$ 100</dt><dd>" + BRL.format(a.fat ? (a.fat - a.frete) / a.fat * 100 : 0) + "</dd></div>" +
     "<div><dt>Vale vender para cá?</dt><dd>" + veredito(a).t + "</dd></div>" +
@@ -1810,7 +1629,7 @@ $("visEst").addEventListener("click", function (e) {
 });
 /* ===== fim das regiões ===== */
 
-/* ===== Faturamento real (frete por estado) ===== */
+/* ===== Faturamento após frete (frete por estado) ===== */
 function freteBloco(L, R) {
   var box = $("realResumo"), lst = $("realLista"), nota = $("realNota");
   $("k5s").textContent = R.frete > 0 ? "Frete: − " + BRL.format(R.frete) + " (" + pct(R.frete, R.fat) + ")" : "Configure o frete na aba Frete real";
@@ -1826,7 +1645,7 @@ function freteBloco(L, R) {
   box.innerHTML = "<div class='real3'>" +
     "<div><small>Faturamento bruto</small><b>" + BRL.format(R.fat) + "</b></div>" +
     "<div><small>(−) Custo do frete · " + pct(R.frete, R.fat) + "</small><b class='neg'>− " + BRL.format(R.frete) + "</b></div>" +
-    "<div><small>Faturamento real</small><b>" + BRL.format(R.real) + "</b></div></div>" +
+    "<div><small>Faturamento após frete</small><b>" + BRL.format(R.real) + "</b></div></div>" +
     "<div class='trilho'><i style='width:" + Math.max(0, Math.min(100, ret)).toFixed(1) + "%'></i></div>" +
     "<p class='leg'>De cada R$ 100 vendidos, ficam <b>" + BRL.format(ret) + "</b> depois do frete.</p>";
   lista(lst, linhas.slice(0, 10), function (l) { return BRL.format(l.v); }, function (l) { return "bruto " + BRL.format(l.b) + " · frete " + pct(l.c, l.b); });
@@ -1836,7 +1655,7 @@ function freteBloco(L, R) {
 
 var fs = document.createElement("section");
 fs.id = "freteSec"; fs.hidden = true;
-fs.innerHTML = "<div class='hero surge'><p class='eyebrow'>Faturamento real</p><h1>Custo do frete</h1><p class='sub'>Informe quantos % do valor do pedido vocês pagam de frete em cada estado. O painel desconta esse custo e mostra o faturamento real.</p></div>" +
+fs.innerHTML = "<div class='hero surge'><p class='eyebrow'>Faturamento após frete</p><h1>Custo do frete</h1><p class='sub'>Informe quantos % do valor do pedido vocês pagam de frete em cada estado. O painel desconta esse custo e mostra o faturamento após o frete.</p></div>" +
   "<form class='man' id='formFrete' novalidate>" +
   Object.keys(REGS).map(function (k) {
     return "<div class='fr-reg'><div class='fr-topo'><h2>" + REGS[k].nome + "</h2><label>Mesmo % para a região toda<input data-reg='" + k + "' inputmode='decimal' placeholder='0,0' autocomplete='off'></label></div><div class='ufs'>" +
@@ -1871,8 +1690,285 @@ $("formFrete").addEventListener("submit", async function (e) {
   } catch (x) { fAviso(x.message === "sem-token" ? "Guarde primeiro o token do GitHub na aba Pedido manual." : (MSGM[x.message] || "Não foi possível salvar (" + x.message + ").")); }
   btn.disabled = false; btn.textContent = "Salvar fretes";
 });
-/* ===== fim do faturamento real ===== */
+/* ===== fim do faturamento após frete ===== */
   /* ===== fim do pedido manual ===== */
+  /* ===== Diretoria (só números consolidados, sempre de pedidos pagos) ===== */
+var dr = document.createElement("section");
+dr.id = "dirSec"; dr.hidden = true;
+dr.innerHTML = "<div class='hero surge'><p class='eyebrow'>Diretoria</p><h1>Resumo de vendas</h1><p class='sub' id='dirSub'></p><label class='dir-mes'>Mês <select id='dirMes'></select></label></div>" +
+  "<div class='meta' id='dirResumo'></div><div class='kpis' id='dirKpis'></div><div class='grade'>" +
+  [["dirAcum", "Meta e ritmo do mês", 1], ["dirPq", "Por que mudou", 1], ["dirEstados", "Estados: altas e quedas"], ["dirItens", "Produtos: altas e quedas"], ["dirAtencao", "Pontos de atenção", 1],
+   ["dirCli", "Clientes"], ["dirTipo", "Empresa x pessoa física"], ["dirMeses", "Mês a mês", 1], ["dirAbc", "Concentração de produtos (curva ABC)", 1], ["dirCalor", "Quando os pedidos chegam", 1]].map(function (b) {
+    return "<section class='bloco" + (b[2] ? " larga" : "") + "'><div class='bloco-topo'><h2>" + b[1] + "</h2></div><div id='" + b[0] + "'></div></section>";
+  }).join("") +
+  "</div><p class='nota'>Pago = pedidos com pagamento aprovado (inclui janela de cancelamento). Pendentes, cancelados e incompletos ficam fora, independentemente dos botões do Painel. Pedidos manuais entram conforme o status escolhido.</p>";
+mainEl.appendChild(dr);
+
+var DMES = "";
+function sinal(v) { return Math.abs(v) < .005 ? BRL.format(0) : (v > 0 ? "+ " : "− ") + BRL.format(Math.abs(v)); }
+function cor(v) { return Math.abs(v) < .005 ? "" : v > 0 ? "up" : "down"; }
+function diasNoMes(k) { return new Date(Date.UTC(+k.slice(0, 4), +k.slice(5, 7), 0)).getUTCDate(); }
+function mesAntes(k) { return soma(k + "-01", -1).slice(0, 7); }
+function nomeMes(k) { return MESES[+k.slice(5, 7) - 1]; }
+function curto(k) { return nomeMes(k).slice(0, 3) + "/" + k.slice(2, 4); }
+function entre(i, f) { return base.filter(function (o) { return o.dia >= i && o.dia <= f; }); }
+function porDia(L) { var m = {}; L.forEach(function (o) { m[o.dia] = (m[o.dia] || 0) + o.valor; }); return m; }
+function alvos(k) { return (metasDe(k) || []).map(function (v, i) { return { n: NOMESM[i], v: v }; }).filter(function (a) { return a.v > 0; }); }
+function somaPor(L, chaves) {
+  var m = {};
+  L.forEach(function (o) { chaves(o).forEach(function (c) { var x = m[c.id] || (m[c.id] = { nome: c.nome, v: 0 }); x.v += c.v; }); });
+  return m;
+}
+function porEstado(o) { var u = o.estado || "Sem informação"; return [{ id: u, nome: u, v: o.valor }]; }
+function porItem(o) { return o.itens.map(function (i) { return { id: i.ref || i.nome, nome: i.nome || i.ref || "Item", v: i.qtd * i.preco }; }); }
+function mudancas(atual, antes, chaves) {
+  var a = somaPor(atual, chaves), b = somaPor(antes, chaves), ids = Object.keys(Object.assign({}, a, b));
+  var L = ids.map(function (id) { var x = a[id] ? a[id].v : 0, y = b[id] ? b[id].v : 0; return { nome: (a[id] || b[id]).nome, de: y, para: x, d: x - y }; });
+  return { sobe: L.filter(function (x) { return x.d > .005; }).sort(function (p, q) { return q.d - p.d; }).slice(0, 5),
+           cai: L.filter(function (x) { return x.d < -.005; }).sort(function (p, q) { return p.d - q.d; }).slice(0, 5) };
+}
+function numero(k, rot, valor, extra, d) {
+  return "<div class='kpi' data-k='" + k + "'><span>" + rot + (d || "") + "</span><b>" + valor + "</b>" + (extra ? "<small>" + extra + "</small>" : "") + "</div>";
+}
+function selo(a, b) {
+  if (!(b > 0)) return "";
+  var p = (a - b) / b * 100;
+  return " <em class='d " + (p >= 0 ? "up" : "down") + "' title='Em relação ao período anterior equivalente'>" + (p >= 0 ? "▲ " : "▼ ") + Math.abs(Math.round(p)) + "%</em>";
+}
+function tabela(cab, linhas) {
+  return "<div class='tab'><table><thead><tr>" + cab.map(function (c) { return "<th>" + c + "</th>"; }).join("") + "</tr></thead><tbody>" +
+    linhas.map(function (l) { return "<tr>" + l.map(function (c, i) { return "<td data-c='" + cab[i] + "'>" + c + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
+}
+function largura(el) { return Math.max(260, Math.floor(el.clientWidth || 640)); }
+
+function dados(k) {
+  var h = hoje(), atual = k === h.slice(0, 7), ini = k + "-01", fim = atual ? h : k + "-" + diasNoMes(k);
+  var T = entre(ini, fim), P = T.filter(pago), ka = mesAntes(k);
+  var ai = ka + "-01", af = ka + "-" + (atual ? String(Math.min(+h.slice(8), diasNoMes(ka))).padStart(2, "0") : diasNoMes(ka));
+  var temAnt = af >= MIN;
+  return { k: k, h: h, atual: atual, ini: ini, fim: fim, T: T, P: P, R: resumo(P), ka: ka, ai: ai, af: af, temAnt: temAnt,
+    A: temAnt ? entre(ai, af).filter(pago) : [], antIncompleto: temAnt && ai < MIN, incompleto: ini < MIN, alvos: alvos(k), pr: atual ? projecao(h) : null };
+}
+
+function dirResumo(x) {
+  var fat = x.R.fat, L = x.alvos, prox = L.filter(function (a) { return fat < a.v; })[0], frases = [];
+  var html = "<h2>" + nomeMes(x.k) + (x.atual ? " até " + br(x.fim) : " fechado") + " · pagos</h2><p class='grande'>" + BRL.format(fat) + "</p>";
+  if (L.length) {
+    var topo = Math.max(L[L.length - 1].v, fat);
+    html += "<div class='trilho'><i style='width:" + Math.min(100, fat / topo * 100) + "%'></i>" + L.map(function (a) { return "<u style='left:" + a.v / topo * 100 + "%'></u>"; }).join("") + "</div>" +
+      "<div class='legenda'>" + L.map(function (a) { return "<span>" + a.n + " <b>" + BRL.format(a.v) + "</b>: <b>" + Math.round(fat / a.v * 100) + "%</b>" + (fat >= a.v ? " ✓ batida" : "") + "</span>"; }).join("") + "</div>";
+  } else frases.push("Sem meta cadastrada para este mês.");
+  if (x.atual) {
+    var rest = diasNoMes(x.k) - +x.h.slice(8), alvo = L[0];
+    frases.push("Projeção para o fim do mês: <b>" + BRL.format(x.pr.proj) + "</b>" + (alvo ? " (" + Math.round(x.pr.proj / alvo.v * 100) + "% da " + alvo.n + ")" : "") + ".");
+    if (prox) frases.push("Faltam <b>" + BRL.format(prox.v - fat) + "</b> para a " + prox.n + (rest > 0 ? ", cerca de <b>" + BRL.format((prox.v - fat) / rest) + "</b> por dia nos próximos " + rest + " dias." : " e hoje é o último dia."));
+  }
+  if (x.temAnt && x.A.length) {
+    var A = resumo(x.A), d = fat - A.fat, ep = (x.R.n - A.n) * A.tk, et = x.R.n * (x.R.tk - A.tk);
+    var motivo = !x.R.n ? "" : (d >= 0 ? ep >= et : ep <= et) ? "pelo número de pedidos" : "pelo ticket médio";
+    frases.push((d >= 0 ? "▲ " : "▼ ") + "<b>" + Math.abs(Math.round(d / A.fat * 100)) + "%</b> " + (d >= 0 ? "acima" : "abaixo") + " de " + br(x.ai) + " a " + br(x.af) + (motivo && Math.abs(d) >= .005 ? ", principalmente " + motivo : "") + ".");
+    var m = mudancas(x.P, x.A, porItem);
+    if (m.sobe[0]) frases.push("Produto que mais subiu: <b>" + esc(m.sobe[0].nome) + "</b> (" + sinal(m.sobe[0].d) + ").");
+    if (m.cai[0]) frases.push("Produto que mais caiu: <b>" + esc(m.cai[0].nome) + "</b> (" + sinal(m.cai[0].d) + ").");
+  }
+  if (x.antIncompleto) frases.push("Atenção: o período anterior está incompleto no histórico (começa em " + br(MIN, 1) + ").");
+  if (x.incompleto) frases.push("Atenção: este mês está incompleto no histórico (começa em " + br(MIN, 1) + ").");
+  $("dirResumo").innerHTML = html + "<ul class='frases'>" + frases.map(function (f) { return "<li>" + f + "</li>"; }).join("") + "</ul>";
+}
+
+function dirKpis(x) {
+  var A = x.A.length ? resumo(x.A) : null, pend = x.T.filter(function (o) { return GRUPO[o.status] === "pend"; });
+  $("dirKpis").innerHTML = numero("pago", "Pago", BRL.format(x.R.fat), "", A ? selo(x.R.fat, A.fat) : "") +
+    numero("pend", "Aguardando pagamento", BRL.format(resumo(pend).fat), plural(pend.length, "pedido", "pedidos") + " · fora do total") +
+    numero("pedidos", "Pedidos pagos", NUM.format(x.R.n), "", A ? selo(x.R.n, A.n) : "") +
+    numero("ticket", "Ticket médio", BRL.format(x.R.tk), "", A && x.R.n ? selo(x.R.tk, A.tk) : "");
+}
+
+function dirAcum(x) {
+  var el = $("dirAcum"), n = diasNoMes(x.k), ult = +x.fim.slice(8), md = porDia(x.P), ma = porDia(x.temAnt ? entre(x.ai, x.ka + "-" + diasNoMes(x.ka)).filter(pago) : []);
+  var dia = function (k, d) { return k + "-" + String(d).padStart(2, "0"); };
+  var real = [], ant = [], s = 0, t = 0, d;
+  for (d = 1; d <= ult; d++) { s += md[dia(x.k, d)] || 0; real.push(s); }
+  if (x.temAnt) for (d = 1; d <= Math.min(n, diasNoMes(x.ka)); d++) { t += ma[dia(x.ka, d)] || 0; ant.push(t); }
+  var proj = x.atual ? [{ d: ult, v: s }].concat(x.pr.dias) : [];
+  /* a projeção parte do realizado de hoje e inclui o que ainda se espera de hoje */
+  var prox = x.alvos.filter(function (a) { return s < a.v; })[0];
+  var mx = Math.max.apply(null, [1, s, t, x.atual ? x.pr.proj : 0].concat(x.alvos.map(function (a) { return a.v; })));
+  /* eixo com valores redondos */
+  var base10 = Math.pow(10, Math.floor(Math.log(mx / 4) / Math.LN10)), passo = [1, 2, 2.5, 5, 10].map(function (m) { return m * base10; }).filter(function (p) { return p * 4 >= mx * 1.04; })[0] || 10 * base10;
+  mx = passo * 4;
+  var W = largura(el), H = 230, E = 66, D = 8, C = 12;
+  var X = function (d) { return E + (d - 1) / (n - 1) * (W - E - D); }, Y = function (v) { return C + (1 - v / mx) * (H - C); };
+  var linha = function (c, pts) { return pts.length ? "<polyline class='" + c + "' points='" + pts.map(function (p) { return X(p.d).toFixed(1) + "," + Y(p.v).toFixed(1); }).join(" ") + "'/>" : ""; };
+  var serie = function (a) { return a.map(function (v, i) { return { d: i + 1, v: v }; }); };
+  var g = [0, .25, .5, .75, 1].map(function (f) { var v = mx * f; return "<line class='grd' x1='" + E + "' x2='" + (W - D) + "' y1='" + Y(v) + "' y2='" + Y(v) + "'/><text x='" + (E - 6) + "' y='" + (Y(v) + 4) + "' text-anchor='end'>" + CMP.format(v) + "</text>"; }).join("");
+  g += x.alvos.map(function (a) { return "<line class='alvo' x1='" + E + "' x2='" + (W - D) + "' y1='" + Y(a.v) + "' y2='" + Y(a.v) + "'/><text class='ralvo' x='" + (E + 4) + "' y='" + (Y(a.v) - 4) + "'>" + a.n + "</text>"; }).join("");
+  g += linha("ant", serie(ant)) + (x.atual && prox && ult < n ? linha("nec", [{ d: ult, v: s }, { d: n, v: prox.v }]) : "") + linha("proj", proj) + linha("real", serie(real));
+  g += "<circle class='ponto' cx='" + X(ult) + "' cy='" + Y(s) + "' r='4'/>";
+  for (d = 1; d <= n; d++) {
+    var tx = br(dia(x.k, d)) + (d <= ult ? " · " + BRL.format(real[d - 1]) : "") + (ant[d - 1] !== undefined ? " · antes " + BRL.format(ant[d - 1]) : "");
+    g += "<rect class='hit' data-t='" + tx + "' x='" + (X(d) - (W - E - D) / (n - 1) / 2) + "' y='0' width='" + ((W - E - D) / (n - 1)) + "' height='" + H + "'/>";
+  }
+  g += "<text x='" + E + "' y='" + (H + 18) + "'>dia 1</text><text x='" + (W - D) + "' y='" + (H + 18) + "' text-anchor='end'>dia " + n + "</text>";
+  var leg = [["real", "Realizado em " + nomeMes(x.k)]];
+  if (ant.length) leg.push(["ant", nomeMes(x.ka) + (x.antIncompleto ? " (incompleto)" : "")]);
+  if (proj.length > 1) leg.push(["proj", "Projeção"]);
+  if (x.atual && prox && ult < n) leg.push(["nec", "Ritmo necessário"]);
+  if (x.alvos.length) leg.push(["alvo", "Metas"]);
+  var linhas = [];
+  for (d = 1; d <= Math.max(ult, ant.length); d++) linhas.push([br(dia(x.k, d)), d <= ult ? BRL.format(real[d - 1]) : "—", ant[d - 1] !== undefined ? BRL.format(ant[d - 1]) : "—"]);
+  el.innerHTML = "<svg class='lin-g' width='" + W + "' height='" + (H + 24) + "' viewBox='0 0 " + W + " " + (H + 24) + "' role='img' aria-label='Faturamento pago acumulado no mês'>" + g + "</svg>" +
+    "<div class='chaves'>" + leg.map(function (l) { return "<span><i class='" + l[0] + "'></i>" + l[1] + "</span>"; }).join("") + "</div>" +
+    "<p class='leg'>Valores acumulados." + (x.atual ? (x.pr.semana ? " A projeção usa a média de cada dia da semana nas últimas " + x.pr.semanas + " semanas." : " Com pouco histórico, a projeção usa a média diária do mês.") : "") + " Toque no gráfico para ver o dia.</p>" +
+    "<details><summary>Ver tabela</summary>" + tabela(["Dia", "Acumulado", "Mês anterior"], linhas) + "</details>";
+}
+
+function dirMudou(x) {
+  var semBase = "<p class='vazio'>Sem base de comparação para este mês.</p>";
+  if (!x.temAnt || !x.A.length) {
+    $("dirPq").innerHTML = "<div data-k='var'>" + semBase + "</div>"; $("dirEstados").innerHTML = semBase; $("dirItens").innerHTML = semBase; return;
+  }
+  var A = resumo(x.A), d = x.R.fat - A.fat, ep = (x.R.n - A.n) * A.tk, et = x.R.n * (x.R.tk - A.tk), mx = Math.max(Math.abs(ep), Math.abs(et)) || 1;
+  var ef = function (k, nome, de, para, v) {
+    return "<div class='efeito' data-k='" + k + "'><span>" + nome + "<small>" + de + " → " + para + "</small></span><b class='d " + cor(v) + "'>" + sinal(v) + "</b><div class='eixo'><i class='" + cor(v) + "' style='--w:" + (Math.abs(v) / mx * 50).toFixed(1) + "%'></i></div></div>";
+  };
+  $("dirPq").innerHTML = "<p class='total' data-k='var'>Diferença: <b class='d " + cor(d) + "'>" + sinal(d) + "</b> (" + Math.round(d / A.fat * 100) + "%) em relação a " + br(x.ai) + " – " + br(x.af) + "</p>" +
+    ef("ef-pedidos", "Número de pedidos", NUM.format(A.n), NUM.format(x.R.n), ep) +
+    (x.R.n ? ef("ef-ticket", "Ticket médio", BRL.format(A.tk), BRL.format(x.R.tk), et) : "") +
+    "<p class='leg'>" + (x.R.n ? "As duas parcelas somam a diferença total." : "Ainda não há pedidos pagos neste período.") + (x.atual ? " Hoje ainda está em andamento." : "") + (x.antIncompleto ? " O período anterior está incompleto no histórico." : "") + "</p>";
+  [["dirEstados", porEstado], ["dirItens", porItem]].forEach(function (p) {
+    var m = mudancas(x.P, x.A, p[1]);
+    var ul = function (c, titulo, L) {
+      return "<h3 class='mini'>" + titulo + "</h3><ul class='mov " + c + "'>" + (L.length ? L.map(function (i) {
+        return "<li><span>" + esc(i.nome) + "<small>" + BRL.format(i.de) + " → " + BRL.format(i.para) + "</small></span><b class='d " + cor(i.d) + "'>" + sinal(i.d) + "</b></li>";
+      }).join("") : "<li class='vazio'>Nenhum.</li>") + "</ul>";
+    };
+    $(p[0]).innerHTML = ul("sobe", "▲ Subiram", m.sobe) + ul("cai", "▼ Caíram", m.cai);
+  });
+}
+
+function dirAtencao(x) {
+  var canc = x.T.filter(function (o) { return GRUPO[o.status] === "canc"; }), tentados = x.T.filter(function (o) { return GRUPO[o.status] !== "inc"; }).length;
+  var desc = 0, cup = 0, cob = 0, custo = 0, comPct = 0, semV = 0;
+  x.P.forEach(function (o) {
+    desc += o.desconto || 0; if (o.cupom) cup++;
+    if (pctFrete(o) > 0) { comPct++; cob += o.frete || 0; custo += custoFrete(o); } else semV += o.valor;
+  });
+  var frete = comPct
+    ? numero("frete", "Frete: cobrado − custo", sinal(cob - custo), "Cobrado " + BRL.format(cob) + " · custo estimado " + BRL.format(custo) + (semV > 0 ? " · " + BRL.format(semV) + " em vendas sem % cadastrado ficaram fora" : ""))
+    : numero("frete", "Frete: cobrado − custo", "—", "Sem % de frete para os estados deste período. Cadastre na aba Frete real.");
+  $("dirAtencao").innerHTML = "<div class='kpis'>" +
+    numero("canc", "Cancelados", BRL.format(resumo(canc).fat), plural(canc.length, "pedido", "pedidos") + " · " + pct(canc.length, tentados) + " dos pedidos (sem os incompletos)") +
+    numero("desc", "Descontos dados", BRL.format(desc), pct(desc, x.R.fat + desc) + " do valor antes do desconto · " + NUM.format(cup) + " de " + NUM.format(x.R.n) + " pedidos com cupom") +
+    frete + "</div>";
+}
+
+function dirClientes(x) {
+  var doc = function (o) { return String(o.documento || "").replace(/\D/g, ""); };
+  var antigos = {}, mes = {}, semId = 0;
+  base.forEach(function (o) { if (o.dia < x.ini && pago(o) && doc(o)) antigos[doc(o)] = 1; });
+  x.P.forEach(function (o) { var k = doc(o); if (!k) { semId++; return; } var c = mes[k] || (mes[k] = { v: 0, n: 0 }); c.v += o.valor; c.n++; });
+  var g = { novos: { c: 0, v: 0 }, volta: { c: 0, v: 0 } }, rep = 0;
+  Object.keys(mes).forEach(function (k) { var t = antigos[k] ? g.volta : g.novos; t.c++; t.v += mes[k].v; if (mes[k].n > 1) rep++; });
+  $("dirCli").innerHTML = "<div class='kpis duas'>" + numero("cli-novos", "Novos", NUM.format(g.novos.c), BRL.format(g.novos.v)) + numero("cli-volta", "Já tinham comprado", NUM.format(g.volta.c), BRL.format(g.volta.v)) +
+    numero("cli-rep", "2 ou mais pedidos no mês", NUM.format(rep)) + "</div><p class='leg'>Por CPF/CNPJ, no histórico disponível desde " + br(MIN, 1) + ". Quem comprou antes disso aparece como novo." + (semId ? " " + plural(semId, "pedido sem documento ficou", "pedidos sem documento ficaram") + " fora." : "") + "</p>";
+  var tipos = [["pj", "Empresas (CNPJ)", function (o) { return o.tipoDoc === "CNPJ"; }], ["pf", "Pessoas físicas (CPF)", function (o) { return o.tipoDoc !== "CNPJ" && !!doc(o); }], ["sem", "Não informado", function (o) { return o.tipoDoc !== "CNPJ" && !doc(o); }]];
+  $("dirTipo").innerHTML = "<ul class='rank'>" + tipos.map(function (t) {
+    var L = x.P.filter(t[2]), r = resumo(L);
+    if (t[0] === "sem" && !L.length) return "";
+    return "<li data-k='" + t[0] + "'><span class='nome'>" + t[1] + "</span><span class='val'>" + BRL.format(r.fat) + "<small>" + pct(r.fat, x.R.fat).replace(",0%", "%") + " · " + plural(r.n, "pedido", "pedidos") + " · ticket " + BRL.format(r.tk) + "</small></span><div class='barra'><i style='--w:" + (x.R.fat ? r.fat / x.R.fat * 100 : 0).toFixed(1) + "%'></i></div></li>";
+  }).join("") + "</ul>";
+}
+
+function dirMesAMes() {
+  var el = $("dirMeses"), atual = hoje().slice(0, 7), L = [];
+  for (var k = MIN.slice(0, 7); k <= atual && L.length < 60; k = soma(k + "-01", 32).slice(0, 7)) {
+    var P = entre(k + "-01", k + "-31").filter(pago), r = resumo(P), a = alvos(k);
+    L.push({ k: k, r: r, a: a, inc: k + "-01" < MIN, and: k === atual });
+  }
+  var rec = L.slice(-12), W = largura(el), H = 180, C = 20, passo = W / rec.length, bw = Math.min(64, passo * .6);
+  var mx = Math.max.apply(null, [1].concat(rec.map(function (m) { return Math.max(m.r.fat, m.a[0] ? m.a[0].v : 0); })));
+  var Y = function (v) { return C + (1 - v / mx) * (H - C); };
+  var g = rec.map(function (m, i) {
+    var cx = passo * i + passo / 2, y = m.r.fat ? Math.min(H - 2, Y(m.r.fat)) : H;
+    return "<rect class='col-m" + (m.and || m.inc ? " parc" : "") + "' x='" + (cx - bw / 2) + "' y='" + y + "' width='" + bw + "' height='" + (H - y) + "' rx='4'/>" +
+      (m.a[0] ? "<line class='alvo' x1='" + (cx - bw / 2 - 5) + "' x2='" + (cx + bw / 2 + 5) + "' y1='" + Y(m.a[0].v) + "' y2='" + Y(m.a[0].v) + "'/>" : "") +
+      (passo >= 52 ? "<text class='val-m' x='" + cx + "' y='" + (Math.min(y, m.a[0] ? Y(m.a[0].v) : y) - 6) + "' text-anchor='middle'>" + CMP.format(m.r.fat) + "</text>" : "") +
+      "<text x='" + cx + "' y='" + (H + 18) + "' text-anchor='middle'>" + (passo >= 44 ? curto(m.k) : nomeMes(m.k).slice(0, 1)) + "</text>";
+  }).join("");
+  el.innerHTML = "<svg class='lin-g' width='" + W + "' height='" + (H + 24) + "' viewBox='0 0 " + W + " " + (H + 24) + "' role='img' aria-label='Faturamento pago por mês'>" + g + "</svg>" +
+    "<div class='chaves'><span><i class='col'></i>Pago</span><span><i class='col parc'></i>Mês parcial</span><span><i class='alvo'></i>Meta</span></div>" +
+    tabela(["Mês", "Pago", "Pedidos", "Ticket médio", "Meta", "% da meta", "Situação"], L.map(function (m) {
+      var batidas = m.a.filter(function (a) { return m.r.fat >= a.v; });
+      var sit = !m.a.length ? "Sem meta" : batidas.length ? "Batida: " + batidas[batidas.length - 1].n : m.and ? "" : "Não batida";
+      return [curto(m.k), BRL.format(m.r.fat), NUM.format(m.r.n), BRL.format(m.r.tk), m.a[0] ? BRL.format(m.a[0].v) : "—", m.a[0] ? Math.round(m.r.fat / m.a[0].v * 100) + "%" : "—",
+        [sit, m.and ? "em andamento" : "", m.inc ? "incompleto" : ""].filter(Boolean).join(" · ")];
+    })) +
+    "<p class='leg'>O histórico começa em " + br(MIN, 1) + ". A VTEX é consultada só nos últimos meses, então meses antigos deixam de aparecer.</p>";
+}
+
+function dirCurva(x) {
+  var m = somaPor(x.P, porItem), L = Object.keys(m).map(function (k) { return m[k]; }).filter(function (i) { return i.v > 0; }).sort(function (a, b) { return b.v - a.v; });
+  var tot = L.reduce(function (s, i) { return s + i.v; }, 0), ac = 0, nA = 0, vA = 0, top10 = 0;
+  if (!tot) { $("dirAbc").innerHTML = "<p class='vazio'>Sem itens pagos neste mês.</p>"; return; }
+  L.forEach(function (i, n) { var antes = ac / tot; ac += i.v; i.ac = ac / tot; i.c = antes < .8 ? "A" : antes < .95 ? "B" : "C"; if (i.c === "A") { nA++; vA += i.v; } if (n < 10) top10 += i.v; });
+  var linhas = function (l) { return l.map(function (i) { return [esc(i.nome), BRL.format(i.v), pct(i.v, tot), pct(i.ac, 1), "<span class='classe c" + i.c + "'>" + i.c + "</span>"]; }); };
+  var cab = ["Produto", "Valor", "Parte", "Acumulado", "Classe"];
+  $("dirAbc").innerHTML = "<p class='total' data-k='abc-a'><b>" + nA + " de " + L.length + "</b> produtos (classe A) somam <b>" + pct(vA, tot) + "</b> das vendas de itens. Os 10 maiores somam <b>" + pct(top10, tot) + "</b>.</p>" +
+    "<div id='dirAbcTab'>" + tabela(cab, linhas(L.slice(0, 10))) + "</div>" + (L.length > 10 ? "<details><summary>Ver os outros " + (L.length - 10) + "</summary>" + tabela(cab, linhas(L.slice(10))) + "</details>" : "") +
+    "<p class='leg'>A: os que formam os primeiros 80% das vendas. B: até 95%. C: o restante. Valores de itens, sem frete.</p>";
+}
+
+function dirCalorMapa() {
+  var m = [], mx = 0, melhor = null, tot = 0, w, h;
+  for (w = 0; w < 7; w++) m.push([0, 0, 0, 0, 0, 0, 0, 0]);
+  base.filter(pago).forEach(function (o) {
+    var hora = +new Date(o.data).toLocaleString("en-GB", { timeZone: TZ, hour: "2-digit", hourCycle: "h23" });
+    var a = dsem(o.dia), b = Math.floor(hora / 3); m[a][b]++; tot++;
+    if (m[a][b] > mx) { mx = m[a][b]; melhor = [a, b]; }
+  });
+  var g = "<div class='calor'><span></span>";
+  for (h = 0; h < 8; h++) g += "<span class='ch'>" + h * 3 + "h</span>";
+  [1, 2, 3, 4, 5, 6, 0].forEach(function (w) {
+    g += "<span class='cd'>" + SEMANA[w].slice(0, 3) + "</span>";
+    m[w].forEach(function (n, h) {
+      var t = SEMANA[w] + ", " + h * 3 + "h às " + (h * 3 + 3) + "h: " + plural(n, "pedido", "pedidos");
+      g += "<span class='cel' data-w='" + w + "' data-h='" + h + "' data-n='" + n + "' data-t='" + t + "' title='" + t + "' style='--p:" + (mx && n ? Math.round(12 + n / mx * 58) : 0) + "%'>" + (n || "") + "</span>";
+    });
+  });
+  $("dirCalor").innerHTML = g + "</div><p class='leg'>Pedidos pagos de todo o histórico (" + NUM.format(tot) + "), em blocos de 3 horas, horário de Brasília." +
+    (melhor ? " Pico: <b>" + SEMANA[melhor[0]] + ", das " + melhor[1] * 3 + "h às " + (melhor[1] * 3 + 3) + "h</b>." : "") + " Pedidos manuais usam a hora digitada (padrão 12:00).</p>";
+}
+
+function diretoria() {
+  var atual = hoje().slice(0, 7), ops = [];
+  for (var k = MIN.slice(0, 7); k <= atual && ops.length < 60; k = soma(k + "-01", 32).slice(0, 7)) ops.unshift(k);
+  var sel = ops.indexOf(DMES) > -1 ? DMES : atual;
+  $("dirMes").innerHTML = ops.map(function (k) { return "<option value='" + k + "'" + (k === sel ? " selected" : "") + ">" + nomeMes(k) + " " + k.slice(0, 4) + "</option>"; }).join("");
+  var x = dados(sel);
+  $("dirSub").textContent = "Pedidos pagos · " + br(x.ini, 1) + " a " + br(x.fim, 1) + " · " + $("atual").textContent.toLowerCase();
+  dirResumo(x); dirKpis(x); dirAcum(x); dirMudou(x); dirAtencao(x); dirClientes(x); dirMesAMes(); dirCurva(x); dirCalorMapa();
+}
+$("dirMes").addEventListener("change", function () { DMES = this.value === hoje().slice(0, 7) ? "" : this.value; diretoria(); });
+["dirAcum", "dirCalor"].forEach(function (id) {
+  var el = $(id);
+  function toque(e) {
+    var t = e.target.getAttribute && e.target.getAttribute("data-t"), tp = $("tip");
+    if (!t) { tp.hidden = true; return; }
+    tp.textContent = t; tp.hidden = false;
+    var meia = tp.offsetWidth / 2 + 8;
+    tp.style.left = Math.max(meia, Math.min(innerWidth - meia, e.clientX)) + "px"; tp.style.top = e.clientY + "px";
+    tipT = "";
+  }
+  el.addEventListener("mousemove", toque); el.addEventListener("click", toque);
+  el.addEventListener("mouseleave", function () { $("tip").hidden = true; });
+});
+var dirW = 0, tDir;
+window.addEventListener("resize", function () {
+  if ($("dirSec").hidden || innerWidth === dirW) return;
+  dirW = innerWidth; clearTimeout(tDir); tDir = setTimeout(diretoria, 200);
+});
+/* ===== fim da diretoria ===== */
   var tip = $("tip");
   var tipT = "";
   function dica(e) {
@@ -2031,7 +2127,8 @@ window.addEventListener("online", checarAgora);
     var manual = document.getElementById("manual");
   var metasS = document.getElementById("metasSec");
 var freteS = document.getElementById("freteSec");
-    if ((manual && !manual.hidden) || (metasS && !metasS.hidden) || (freteS && !freteS.hidden)) return;
+    var dirS = document.getElementById("dirSec");
+    if ((manual && !manual.hidden) || (metasS && !metasS.hidden) || (freteS && !freteS.hidden) || (dirS && !dirS.hidden)) return;
     rodando = true;
     try {
       if (navigator.serviceWorker) {
