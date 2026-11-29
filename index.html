@@ -166,6 +166,17 @@ svg.graf text{fill:var(--suave);font-size:11px;font-family:inherit}
 .reg-info dt{font-size:.74rem;color:var(--suave)}
 .reg-info dd{margin:2px 0 0;font-size:.95rem;font-weight:600;overflow-wrap:anywhere}
 .reg-info .l2{grid-column:1/-1}
+.kreal{border-color:var(--laranja)}
+.kpi small{display:block;margin-top:4px;font-size:.74rem;font-weight:400;color:var(--suave)}
+.real3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:6px}
+.real3 small{display:block;font-size:.8rem;font-weight:600;color:var(--suave)}
+.real3 b{display:block;margin-top:4px;font-size:clamp(1.3rem,3vw,1.8rem);font-weight:900;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.real3 b.neg{color:var(--erro)}
+.ufs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.fr-reg{padding:22px;border-radius:var(--raio);border:1px solid var(--linha);background:var(--card);display:grid;gap:14px}
+.fr-topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+.fr-topo h2{margin:0;font-size:1.1rem}
+#freteSec form{max-width:720px}
 </style>
 </head>
 <body>
@@ -224,9 +235,15 @@ svg.graf text{fill:var(--suave);font-size:11px;font-family:inherit}
       <div class="kpi"><span>Pedidos <em class="d" id="d2"></em></span><b id="k2">0</b></div>
       <div class="kpi"><span>Ticket médio <em class="d" id="d3"></em></span><b id="k3">0</b></div>
       <div class="kpi"><span>Unidades vendidas <em class="d" id="d4"></em></span><b id="k4">0</b></div>
+      <div class="kpi kreal"><span>Faturamento real <em class="d" id="d5"></em></span><b id="k5">0</b><small id="k5s"></small></div>
     </div>
-    <div class="grade">
-      <section class="bloco larga">
+<div class="grade">
+      <section class="bloco larga" id="blocoReal">
+        <div class="bloco-topo"><h2>Faturamento real (depois do frete)</h2></div>
+        <div id="realResumo"></div>
+        <ol class="rank" id="realLista"></ol>
+        <p class="leg" id="realNota"></p>
+      </section>      <section class="bloco larga">
         <div class="bloco-topo"><h2>Vendas por dia</h2>
           <div class="seg" id="metrica" role="group" aria-label="Métrica do gráfico"><button type="button" data-m="v" aria-pressed="true">Faturamento</button><button type="button" data-m="n" aria-pressed="false">Pedidos</button></div>
         </div>
@@ -261,7 +278,7 @@ svg.graf text{fill:var(--suave);font-size:11px;font-family:inherit}
       <section class="bloco"><div class="bloco-topo"><h2>Cupons</h2></div><ol class="rank" id="cupons"></ol></section>
       <section class="bloco larga">
         <div class="bloco-topo"><h2>Pedidos</h2>
-          <div class="acoes"><input class="busca" id="busca" type="search" placeholder="Buscar pedido, item, estado" aria-label="Buscar pedidos"><button type="button" class="btn sec" id="btnCsv">Baixar CSV</button></div>
+          <div class="acoes"><input class="busca" id="busca" type="search" placeholder="Buscar pedido, item, estado" aria-label="Buscar pedidos"><button type="button" class="btn" id="btnXls">Baixar Excel</button><button type="button" class="btn sec" id="btnCsv">Baixar CSV</button>
         </div>
         <div class="peds" id="peds"></div>
         <button type="button" class="btn sec mais" id="btnMais" hidden></button>
@@ -352,10 +369,12 @@ var METAS = { "2026-11": [25000, 0, 65000] };
    var GRUPO = { "canceled":"canc", "cancellation-requested":"canc", "incomplete":"inc", "payment-pending":"pend", "window-to-cancel":"janela" };
   var VER = { canc:false, inc:false, pend:true, janela:true };
   function valido(o) { var g = GRUPO[o.status]; return g ? VER[g] : true; }
+  function pctFrete(o) { var p = FRETE[String(o.estado || "").toUpperCase()]; return p > 0 ? p : 0; }
+  function custoFrete(o) { return o.valor * pctFrete(o) / 100; }
   function resumo(L) {
-    var f = 0, u = 0;
-    L.forEach(function (o) { f += o.valor; o.itens.forEach(function (i) { u += i.qtd; }); });
-    return { fat: f, n: L.length, un: u, tk: L.length ? f / L.length : 0 };
+    var f = 0, u = 0, c = 0;
+    L.forEach(function (o) { f += o.valor; c += custoFrete(o); o.itens.forEach(function (i) { u += i.qtd; }); });
+    return { fat: f, n: L.length, un: u, tk: L.length ? f / L.length : 0, frete: c, real: f - c };
   }
 
   function intervalo() {
@@ -537,7 +556,9 @@ proxF = t + 500 + Math.random() * 500;
     meta(R.fat, h);
     conta($("k1"), R.fat, BRL.format); conta($("k2"), R.n, function (v) { return NUM.format(Math.round(v)); });
     conta($("k3"), R.tk, BRL.format); conta($("k4"), R.un, function (v) { return NUM.format(Math.round(v)); });
-    delta("d1", R.fat, RA && RA.fat); delta("d2", R.n, RA && RA.n); delta("d3", R.tk, RA && RA.tk); delta("d4", R.un, RA && RA.un);
+delta("d1", R.fat, RA && RA.fat); delta("d2", R.n, RA && RA.n); delta("d3", R.tk, RA && RA.tk); delta("d4", R.un, RA && RA.un);
+    conta($("k5"), R.real, BRL.format); delta("d5", R.real, RA && RA.real);
+    freteBloco(L, R);
 
     /* vendas por dia */
     var m = {}; L.forEach(function (o) { var x = m[o.dia] || (m[o.dia] = { v: 0, n: 0 }); x.v += o.valor; x.n++; });
@@ -631,7 +652,9 @@ it += (cnpj
   + li("Envio", o.envio) + li("Transportadora", o.transportadora) + li("Entrega estimada", o.entrega ? br(ymd(o.entrega), 1) : "")
   + li("ID Pagar.me", o.pagarmeId);
       if (o.frete) it += "<li><span>Frete</span><b>" + BRL.format(o.frete) + "</b></li>";
-      if (o.desconto) it += "<li><span>Descontos</span><b>− " + BRL.format(o.desconto) + "</b></li>";
+if (o.desconto) it += "<li><span>Descontos</span><b>− " + BRL.format(o.desconto) + "</b></li>";
+      var pf = pctFrete(o);
+      if (pf > 0) it += "<li><span>Custo do frete (" + String(pf).replace(".", ",") + "%)</span><b>− " + BRL.format(custoFrete(o)) + "</b></li><li><span>Faturamento real</span><b>" + BRL.format(o.valor - custoFrete(o)) + "</b></li>";
       return "<details class='ped" + (FORA[o.status] ? " canc" : "") + "'><summary><span><b>" + esc(o.id) + "</b><small>" + data + (o.cliente ? " · " + esc(o.cliente) : "") + "</small></span><span class='p2'>" + esc(o.estado || "—") + "<small>" + esc((o.pagamento || "—") + (o.parcelas > 1 ? " em " + o.parcelas + "x" : "")) + "</small></span><span class='v'>" + BRL.format(o.valor) + "<small>" + esc(STATUS[o.status] || o.status) + "</small></span></summary><ul>" + it + "</ul></details>";
     }).join("") : "<p class='vazio'>Nenhum pedido encontrado.</p>";
     $("btnMais").hidden = R.length <= LIM;
@@ -641,10 +664,10 @@ it += (cnpj
   function csv() {
     function t(s) { s = String(s == null ? "" : s); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }
     function n(v) { return (v || 0).toFixed(2).replace(".", ","); }
-     var l = ["Pedido;Data;Status;Estado;Pagamento;Parcelas;Cupom;Frete;Descontos;Valor;Itens;Cliente;Documento;Telefone;E-mail;Envio;Transportadora;Entrega estimada;Razão social;Nome fantasia;IE;CEP;Rua;Número;Complemento;Bairro;Cidade;ID Pagar.me;Pedido NEO;Pedido MAD.U"];
+     var l = ["Pedido;Data;Status;Estado;Pagamento;Parcelas;Cupom;Frete;Descontos;Valor;Itens;Cliente;Documento;Telefone;E-mail;Envio;Transportadora;Entrega estimada;Razão social;Nome fantasia;IE;CEP;Rua;Número;Complemento;Bairro;Cidade;ID Pagar.me;Pedido NEO;Pedido MAD.U;Custo frete %;Custo frete R$;Faturamento real"];
     pedidos.R.forEach(function (o) {
       l.push([t(o.id), t(new Date(o.data).toLocaleString("pt-BR", { timeZone: TZ })), t(STATUS[o.status] || o.status), t(o.estado), t(o.pagamento), (o.parcelas || 1), t(o.cupom), n(o.frete), n(o.desconto), n(o.valor),
-        t(o.itens.map(function (x) { return x.qtd + "x " + (x.nome || x.ref); }).join(" | ")), t(o.cliente), t(o.documento), t(o.telefone), t(o.email), t(o.envio), t(o.transportadora), t(o.entrega ? br(ymd(o.entrega), 1) : ""), t(o.razaoSocial), t(o.nomeFantasia), t(o.ie), t(o.cep), t(o.rua), t(o.numero), t(o.complemento), t(o.bairro), t(o.cidade), t(o.pagarmeId), t(neoDe(o)), t(maduDe(o))].join(";"));
+        t(o.itens.map(function (x) { return x.qtd + "x " + (x.nome || x.ref); }).join(" | ")), t(o.cliente), t(o.documento), t(o.telefone), t(o.email), t(o.envio), t(o.transportadora), t(o.entrega ? br(ymd(o.entrega), 1) : ""), t(o.razaoSocial), t(o.nomeFantasia), t(o.ie), t(o.cep), t(o.rua), t(o.numero), t(o.complemento), t(o.bairro), t(o.cidade), t(o.pagarmeId), t(neoDe(o)), t(maduDe(o)), String(pctFrete(o)).replace(".", ","), n(custoFrete(o)), n(o.valor - custoFrete(o))].join(";"));
     });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob(["\ufeff" + l.join("\r\n")], { type: "text/csv;charset=utf-8" }));
@@ -653,8 +676,599 @@ it += (cnpj
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   }
 
-    function mostrar(dados) {
-    PED = dados.pedidos; INICIO = dados.inicio ? ymd(dados.inicio) : "";
+/* ===== Exportar Excel (.xlsx com gráficos) · cinzas Tailwind + laranja MAD.U como único destaque ===== */
+function carregaZip() {
+  return new Promise(function (ok, no) {
+    if (window.JSZip) return ok(window.JSZip);
+    var s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
+    s.onload = function () { window.JSZip ? ok(window.JSZip) : no(new Error("zip")); };
+    s.onerror = function () { no(new Error("zip")); };
+    document.head.appendChild(s);
+  });
+}
+function xe(s) { return String(s == null ? "" : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function colL(n) { var s = ""; n++; while (n > 0) { var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = (n - m - 1) / 26 | 0; } return s; }
+function serial(iso) {
+  if (!iso) return null;
+  var p = new Date(iso).toLocaleString("sv-SE", { timeZone: TZ }).match(/\d+/g);
+  if (!p || p.length < 6) return null;
+  return Date.UTC(+p[0], p[1] - 1, +p[2], +p[3], +p[4], +p[5]) / 864e5 + 25569;
+}
+function argmax(a) { var b = -1, m = 0; a.forEach(function (v, i) { if (v > m) { m = v; b = i; } }); return b; }
+
+/* índices dos estilos (ver xestilos) */
+var XS = { cab: 1, din: 2, dt: 3, int: 4, tit: 5, sub: 6, kl: 7, kdin: 8, kint: 9, data: 10, pct: 11, neg: 12, ktxt: 13, txt: 14, txt2: 15, cTxt: 16, cDin: 17, cDt: 18, cInt: 19, cData: 20, up: 21, down: 22, nota: 23 };
+function xestilos() {
+  function xf(num, font, fill, borda, al) {
+    return '<xf numFmtId="' + num + '" fontId="' + font + '" fillId="' + fill + '" borderId="' + borda + '" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"' + (al ? ' applyAlignment="1">' + al + '</xf>' : '/>');
+  }
+  var AC = '<alignment horizontal="center" vertical="center" wrapText="1"/>';
+  var AK = '<alignment horizontal="left" vertical="center" indent="1"/>';
+  var AW = '<alignment horizontal="left" vertical="center" wrapText="1" indent="1"/>';
+  function ft(b, sz, cor, extra) { return '<font>' + (b ? '<b/>' : '') + (extra || '') + '<sz val="' + sz + '"/><color rgb="FF' + cor + '"/><name val="Calibri"/></font>'; }
+  var fontes = [ft(0, 11, "111827"), ft(1, 11, "111827"), ft(1, 22, "111827"), ft(1, 9, "6B7280"), ft(1, 20, "111827"), ft(0, 10, "6B7280"), ft(1, 12, "111827"), ft(1, 11, "FFFFFF"), ft(0, 11, "9CA3AF"), ft(0, 11, "9CA3AF", "<strike/>"), ft(1, 11, "059669"), ft(1, 11, "E11D48"), ft(0, 9, "9CA3AF"), ft(0, 11, "6B7280")];
+  var xfs = [xf(0, 0, 0, 0), xf(0, 7, 2, 2, AC), xf(164, 0, 0, 1), xf(165, 0, 0, 1), xf(168, 0, 0, 1), xf(0, 2, 0, 0), xf(0, 5, 0, 0), xf(0, 3, 3, 0, AK), xf(164, 4, 3, 2, AK), xf(168, 4, 3, 2, AK), xf(166, 0, 0, 1), xf(167, 0, 0, 1), xf(0, 1, 0, 1), xf(0, 6, 3, 2, AW), xf(0, 0, 0, 1), xf(0, 13, 0, 1), xf(0, 8, 0, 1), xf(164, 9, 0, 1), xf(165, 8, 0, 1), xf(168, 8, 0, 1), xf(166, 8, 0, 1), xf(169, 10, 0, 1), xf(169, 11, 0, 1), xf(0, 12, 0, 0)];
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<numFmts count="6"><numFmt numFmtId="164" formatCode="&quot;R$&quot; #,##0.00"/><numFmt numFmtId="165" formatCode="dd/mm/yyyy hh:mm"/><numFmt numFmtId="166" formatCode="dd/mm/yyyy"/><numFmt numFmtId="167" formatCode="0.0%"/><numFmt numFmtId="168" formatCode="#,##0"/><numFmt numFmtId="169" formatCode="&quot;▲ &quot;0.0%;&quot;▼ &quot;0.0%;&quot;– &quot;0.0%"/></numFmts>' +
+    '<fonts count="' + fontes.length + '">' + fontes.join("") + '</fonts>' +
+    '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF111827"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF9FAFB"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+    '<borders count="3"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FFE5E7EB"/></bottom><diagonal/></border><border><left/><right/><top/><bottom style="medium"><color rgb="FFFFA028"/></bottom><diagonal/></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="' + xfs.length + '">' + xfs.join("") + '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+}
+
+function xcel(r, c, v, s) {
+  var ref = colL(c) + r, st = s ? ' s="' + s + '"' : "";
+  if (v === null || v === undefined || v === "") return s ? '<c r="' + ref + '"' + st + '/>' : "";
+  if (typeof v === "number") return isFinite(v) ? '<c r="' + ref + '"' + st + '><v>' + v + '</v></c>' : "";
+  return '<c r="' + ref + '"' + st + ' t="inlineStr"><is><t xml:space="preserve">' + xe(v) + '</t></is></c>';
+}
+function xbarras(ref, p) {
+  return '<conditionalFormatting sqref="' + ref + '"><cfRule type="dataBar" priority="' + p + '"><dataBar><cfvo type="num" val="0"/><cfvo type="max"/><color rgb="FFFFC46B"/></dataBar></cfRule></conditionalFormatting>';
+}
+function xaba(linhas, o) {
+  o = o || {};
+  var x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">';
+  x += '<sheetPr>' + (o.cor ? '<tabColor rgb="FF' + o.cor + '"/>' : '') + '</sheetPr>';
+  x += '<sheetViews><sheetView workbookViewId="0" showGridLines="0"' + (o.sel ? ' tabSelected="1"' : '') + '>';
+  if (o.cong) {
+    var cc = o.congCol || 0;
+    x += '<pane' + (cc ? ' xSplit="' + cc + '"' : '') + ' ySplit="' + o.cong + '" topLeftCell="' + colL(cc) + (o.cong + 1) + '" activePane="' + (cc ? 'bottomRight' : 'bottomLeft') + '" state="frozen"/>';
+  }
+  x += '</sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>';
+  if (o.larg) x += '<cols>' + o.larg.map(function (w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join("") + '</cols>';
+  x += '<sheetData>';
+  linhas.forEach(function (L, i) {
+    var r = i + 1, h = o.alt && o.alt[r];
+    x += '<row r="' + r + '"' + (h ? ' ht="' + h + '" customHeight="1"' : '') + '>';
+    L.forEach(function (c, j) { if (c === null || c === undefined) return; x += Array.isArray(c) ? xcel(r, j, c[0], c[1]) : xcel(r, j, c, 0); });
+    x += '</row>';
+  });
+  x += '</sheetData>';
+  if (o.filtro) x += '<autoFilter ref="' + o.filtro + '"/>';
+  if (o.merge && o.merge.length) x += '<mergeCells count="' + o.merge.length + '">' + o.merge.map(function (m) { return '<mergeCell ref="' + m + '"/>'; }).join("") + '</mergeCells>';
+  if (o.cf) x += o.cf.join("");
+  x += '<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/>';
+  if (o.desenho) x += '<drawing r:id="rId1"/>';
+  return x + '</worksheet>';
+}
+
+var XOR = "FFA028", XCZ = "9CA3AF", XTX = "111827", XSUB = "6B7280";
+var XPAL = ["FFA028", "8282C8", "FFD39A", "9CA3AF", "D1D5DB"];
+function xTxt(a) { return '<c:strCache><c:ptCount val="' + a.length + '"/>' + a.map(function (v, i) { return '<c:pt idx="' + i + '"><c:v>' + xe(v) + '</c:v></c:pt>'; }).join("") + '</c:strCache>'; }
+function xNum(a, f) { return '<c:numCache><c:formatCode>' + xe(f) + '</c:formatCode><c:ptCount val="' + a.length + '"/>' + a.map(function (v, i) { return '<c:pt idx="' + i + '"><c:v>' + v + '</c:v></c:pt>'; }).join("") + '</c:numCache>'; }
+function xgraf(g) {
+  var n = g.cats.length, r1 = g.r0 || 2, r2 = r1 + n - 1, A = "'" + (g.aba || "Base dos gráficos") + "'!";
+  var fmt = g.fmt || "General", pie = g.tipo === "pie", hz = g.tipo === "bar", rot1 = !!g.rotulos;
+  var ref = function (c, a, b) { return A + "$" + colL(c) + "$" + a + ":$" + colL(c) + "$" + b; };
+  var tx = function (c) { return '<c:tx><c:strRef><c:f>' + A + '$' + colL(c) + '$' + (r1 - 1) + '</c:f>' + xTxt([c === g.colV ? g.nome : g.linha.nome]) + '</c:strRef></c:tx>'; };
+  var cat = '<c:cat><c:strRef><c:f>' + ref(g.col, r1, r2) + '</c:f>' + xTxt(g.cats) + '</c:strRef></c:cat>';
+  var val = function (c, v) { return '<c:val><c:numRef><c:f>' + ref(c, r1, r2) + '</c:f>' + xNum(v, fmt) + '</c:numRef></c:val>'; };
+  var rot = function (cor, b) { return '<c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="900"' + (b ? ' b="1"' : '') + '><a:solidFill><a:srgbClr val="' + cor + '"/></a:solidFill></a:defRPr></a:pPr><a:endParaRPr lang="pt-BR"/></a:p></c:txPr>'; };
+  var plot, legenda = pie || !!g.linha;
+  if (pie) {
+    var pts = g.cats.map(function (_, i) { return '<c:dPt><c:idx val="' + i + '"/><c:bubble3D val="0"/><c:spPr><a:solidFill><a:srgbClr val="' + XPAL[i % XPAL.length] + '"/></a:solidFill><a:ln w="19050"><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill></a:ln></c:spPr></c:dPt>'; }).join("");
+    plot = '<c:doughnutChart><c:varyColors val="1"/><c:ser><c:idx val="0"/><c:order val="0"/>' + tx(g.colV) + pts +
+      '<c:dLbls><c:numFmt formatCode="0%" sourceLinked="0"/><c:spPr><a:noFill/></c:spPr>' + rot(XTX, true) + '<c:showLegendKey val="0"/><c:showVal val="0"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="1"/><c:showBubbleSize val="0"/></c:dLbls>' +
+      cat + val(g.colV, g.vals) + '</c:ser><c:firstSliceAng val="0"/><c:holeSize val="60"/></c:doughnutChart>';
+  } else {
+    var tem = g.dest !== undefined && g.dest >= 0;
+    var dpt = tem ? '<c:dPt><c:idx val="' + g.dest + '"/><c:invertIfNegative val="0"/><c:bubble3D val="0"/><c:spPr><a:solidFill><a:srgbClr val="' + XOR + '"/></a:solidFill></c:spPr></c:dPt>' : '';
+    var dl = rot1 ? '<c:dLbls><c:numFmt formatCode="' + xe(fmt) + '" sourceLinked="0"/><c:spPr><a:noFill/></c:spPr>' + rot(XTX, false) + '<c:dLblPos val="outEnd"/><c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls>' : '';
+    var linha = g.linha ? '<c:lineChart><c:grouping val="standard"/><c:varyColors val="0"/><c:ser><c:idx val="1"/><c:order val="1"/>' + tx(g.linha.col) + '<c:spPr><a:ln w="22225" cap="rnd"><a:solidFill><a:srgbClr val="' + XTX + '"/></a:solidFill><a:round/></a:ln></c:spPr><c:marker><c:symbol val="none"/></c:marker>' + cat + val(g.linha.col, g.linha.vals) + '<c:smooth val="0"/></c:ser><c:marker val="1"/><c:axId val="111"/><c:axId val="112"/></c:lineChart>' : '';
+    plot = '<c:barChart><c:barDir val="' + (hz ? 'bar' : 'col') + '"/><c:grouping val="clustered"/><c:varyColors val="0"/><c:ser><c:idx val="0"/><c:order val="0"/>' + tx(g.colV) +
+      '<c:spPr><a:solidFill><a:srgbClr val="' + (tem ? XCZ : XOR) + '"/></a:solidFill></c:spPr><c:invertIfNegative val="0"/>' + dpt + dl + cat + val(g.colV, g.vals) +
+      '</c:ser><c:gapWidth val="' + (n > 40 ? 20 : 50) + '"/><c:axId val="111"/><c:axId val="112"/></c:barChart>' + linha +
+      '<c:catAx><c:axId val="111"/><c:scaling><c:orientation val="' + (hz ? 'maxMin' : 'minMax') + '"/></c:scaling><c:delete val="0"/><c:axPos val="' + (hz ? 'l' : 'b') + '"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:spPr><a:ln w="9525"><a:solidFill><a:srgbClr val="D1D5DB"/></a:solidFill></a:ln></c:spPr>' + rot(XSUB, false) + '<c:crossAx val="112"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx>' +
+      '<c:valAx><c:axId val="112"/><c:scaling><c:orientation val="minMax"/><c:min val="0"/></c:scaling><c:delete val="' + (rot1 ? 1 : 0) + '"/><c:axPos val="' + (hz ? 'b' : 'l') + '"/>' +
+      (rot1 ? '' : '<c:majorGridlines><c:spPr><a:ln w="6350"><a:solidFill><a:srgbClr val="F3F4F6"/></a:solidFill></a:ln></c:spPr></c:majorGridlines>') +
+      '<c:numFmt formatCode="' + xe(g.fmtEixo || fmt) + '" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:spPr><a:ln><a:noFill/></a:ln></c:spPr>' + rot(XSUB, false) + '<c:crossAx val="111"/><c:crosses val="' + (hz ? 'max' : 'autoZero') + '"/><c:crossBetween val="between"/></c:valAx>';
+  }
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><c:roundedCorners val="0"/><c:chart>' +
+    '<c:title><c:tx><c:rich><a:bodyPr/><a:lstStyle/><a:p><a:pPr algn="l"><a:defRPr sz="1200" b="1"/></a:pPr><a:r><a:rPr lang="pt-BR" sz="1200" b="1"><a:solidFill><a:srgbClr val="' + XTX + '"/></a:solidFill></a:rPr><a:t>' + xe(g.titulo) + '</a:t></a:r></a:p></c:rich></c:tx><c:layout><c:manualLayout><c:xMode val="edge"/><c:yMode val="edge"/><c:x val="0.01"/><c:y val="0.02"/></c:manualLayout></c:layout><c:overlay val="0"/></c:title>' +
+    '<c:autoTitleDeleted val="0"/><c:plotArea><c:layout/>' + plot + '</c:plotArea>' +
+    (legenda ? '<c:legend><c:legendPos val="b"/><c:overlay val="0"/>' + rot(XSUB, false) + '</c:legend>' : '') +
+    '<c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr></c:chartSpace>';
+}
+function xancora(i, c1, r1, c2, r2, off) {
+  return '<xdr:twoCellAnchor><xdr:from><xdr:col>' + c1 + '</xdr:col><xdr:colOff>' + (off || 0) + '</xdr:colOff><xdr:row>' + r1 + '</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:to><xdr:col>' + c2 + '</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>' + r2 + '</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to>' +
+    '<xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr id="' + (i + 2) + '" name="Gráfico ' + (i + 1) + '"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr><xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" r:id="rId' + (i + 1) + '"/></a:graphicData></a:graphic></xdr:graphicFrame><xdr:clientData/></xdr:twoCellAnchor>';
+}
+function xdesenho(L) {
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' + L.join("") + '</xdr:wsDr>';
+}
+
+async function excel() {
+  var R = pedidos.R || [], btn = $("btnXls");
+  if (!R.length) { alert("Não há pedidos neste período para exportar."); return; }
+  var rotuloBtn = btn.textContent;
+  btn.disabled = true; btn.textContent = "Gerando…";
+  try {
+    var JSZ = await carregaZip();
+    var K = XS;
+    var RM = '"R$" #,##0';
+    var ABREV = '[>=1000000]"R$ "0.0,," mi";[>=1000]"R$ "0," mil";"R$ "0';
+    var trunca = function (s, m) { s = String(s || ""); m = m || 45; return s.length > m ? s.slice(0, m - 1) + "…" : s; };
+    var col = function (L, k) { return L.map(function (r) { return r[k]; }); };
+
+    /* ---- cálculos do período ---- */
+    var iv = intervalo(), seq = [];
+    for (var d = iv[0]; d <= iv[1] && seq.length < 800; d = soma(d, 1)) seq.push(d);
+    var res = resumo(R), pd = {};
+    R.forEach(function (o) { var x = pd[o.dia] || (pd[o.dia] = { v: 0, n: 0 }); x.v += o.valor; x.n++; });
+    var ano = seq.length > 330;
+    var fatDia = seq.map(function (s) { return pd[s] ? pd[s].v : 0; });
+    var dias = seq.map(function (s, k) {
+      var a = 0, c = 0; for (var q = Math.max(0, k - 6); q <= k; q++) { a += fatDia[q]; c++; }
+      return [br(s, ano), cent(fatDia[k]), pd[s] ? pd[s].n : 0, cent(a / c)];
+    });
+
+    var occ = [0, 0, 0, 0, 0, 0, 0], sf = [0, 0, 0, 0, 0, 0, 0], sn = [0, 0, 0, 0, 0, 0, 0];
+    seq.forEach(function (s) { occ[dsem(s)]++; });
+    R.forEach(function (o) { var w = dsem(o.dia); sf[w] += o.valor; sn[w]++; });
+    var sem = [1, 2, 3, 4, 5, 6, 0].map(function (w) { return [SEMANA[w], cent(occ[w] ? sf[w] / occ[w] : 0), sn[w], cent(sn[w] ? sf[w] / sn[w] : 0)]; });
+
+    var mp = {};
+    R.forEach(function (o) { o.itens.forEach(function (it) {
+      var k = it.ref || it.nome, x = mp[k] || (mp[k] = { nome: it.nome || it.ref, ref: it.ref || "", qtd: 0, valor: 0 });
+      x.qtd += it.qtd; x.valor += it.qtd * it.preco;
+    }); });
+    var itens = Object.keys(mp).map(function (k) { return mp[k]; }).sort(function (a, b) { return b.qtd - a.qtd; });
+    var totItens = itens.reduce(function (s, x) { return s + x.valor; }, 0);
+
+    var est = agrupar(R, function (o) { return o.estado || "Sem informação"; });
+    var pg = agrupar(R, function (o) { return o.pagamento || "Sem informação"; });
+    if (pg.length > 5) {
+      var out = pg.slice(4).reduce(function (a, x) { return { v: a.v + x.v, n: a.n + x.n }; }, { v: 0, n: 0 });
+      pg = pg.slice(0, 4).concat([{ k: "Outros", v: out.v, n: out.n }]);
+    }
+    var rg = {};
+    R.forEach(function (o) { var k = UF2R[String(o.estado || "").toUpperCase()]; if (!k) return; var x = rg[k] || (rg[k] = { v: 0, n: 0 }); x.v += o.valor; x.n++; });
+    var regs = Object.keys(rg).map(function (k) { return { k: REGS[k].nome, v: rg[k].v, n: rg[k].n }; }).sort(function (a, b) { return b.v - a.v; });
+    var totReg = regs.reduce(function (s, x) { return s + x.v; }, 0);
+
+    /* ---- aba Base dos gráficos ---- */
+    var B = [];
+    function put(r, c, v, s) { (B[r] = B[r] || [])[c] = s ? [v, s] : v; }
+    function bloco(c0, cab, linhas, e) {
+      cab.forEach(function (h, k) { put(0, c0 + k, h, K.cab); });
+      linhas.forEach(function (L, i) { L.forEach(function (v, k) { put(i + 1, c0 + k, v, e[k]); }); });
+    }
+    var top10 = itens.slice(0, 10).map(function (x) { return [trunca(x.nome), x.qtd, cent(x.valor)]; });
+    var estT = est.slice(0, 10).map(function (x) { return [x.k, cent(x.v), x.n]; });
+    var pgT = pg.map(function (x) { return [x.k, cent(x.v), x.n]; });
+    var rgT = regs.map(function (x) { return [x.k, cent(x.v), x.n]; });
+    bloco(0, ["Dia", "Faturamento", "Pedidos", "Média de 7 dias"], dias, [K.txt, K.din, K.int, K.din]);
+    bloco(5, ["Dia da semana", "Faturamento médio por dia", "Pedidos", "Ticket médio"], sem, [K.txt, K.din, K.int, K.din]);
+    bloco(10, ["Item", "Unidades", "Faturamento"], top10, [K.txt, K.int, K.din]);
+    bloco(14, ["Estado", "Faturamento", "Pedidos"], estT, [K.txt, K.din, K.int]);
+    bloco(18, ["Pagamento", "Faturamento", "Pedidos"], pgT, [K.txt, K.din, K.int]);
+    bloco(22, ["Região", "Faturamento", "Pedidos"], rgT, [K.txt, K.din, K.int]);
+    var larB = []; for (var q = 0; q < 25; q++) larB.push(16);
+    [4, 9, 13, 17, 21].forEach(function (i) { larB[i] = 3; });
+    larB[0] = 12; larB[5] = 18; larB[10] = 42; larB[14] = 16; larB[18] = 20; larB[22] = 16;
+
+    /* ---- achados (viram títulos dos gráficos) ---- */
+    var bd = argmax(col(dias, 1)), bp = argmax(col(dias, 2)), bs = argmax(col(sem, 1));
+    var melhor = bd >= 0 ? SEMANA[dsem(seq[bd])].slice(0, 3) + " " + br(seq[bd]) + " · " + BRL.format(dias[bd][1]) : "—";
+    var lider = est.length ? est[0].k + " · " + BRL.format(est[0].v) : "—";
+
+    var G = [
+      { tipo: "col", titulo: bd >= 0 ? "Faturamento por dia · melhor dia: " + melhor : "Faturamento por dia", col: 0, colV: 1, cats: col(dias, 0), vals: col(dias, 1), nome: "Faturamento", fmt: RM, fmtEixo: ABREV, dest: bd,
+        linha: dias.length >= 10 ? { col: 3, nome: "Média de 7 dias", vals: col(dias, 3) } : null },
+      { tipo: "col", titulo: "Pedidos por dia" + (bp >= 0 ? " · pico de " + plural(dias[bp][2], "pedido", "pedidos") : ""), col: 0, colV: 2, cats: col(dias, 0), vals: col(dias, 2), nome: "Pedidos", fmt: "0", dest: bp },
+      { tipo: "col", titulo: bs >= 0 ? "Melhor dia da semana: " + sem[bs][0] + " (média de " + BRL.format(sem[bs][1]) + ")" : "Faturamento médio por dia da semana", col: 5, colV: 6, cats: col(sem, 0), vals: col(sem, 1), nome: "Faturamento médio por dia", fmt: RM, rotulos: true, dest: bs },
+      { tipo: "bar", titulo: top10.length ? "Item líder: " + trunca(itens[0].nome, 34) + " · " + NUM.format(itens[0].qtd) + " un." : "Itens mais vendidos", col: 10, colV: 11, cats: col(top10, 0), vals: col(top10, 1), nome: "Unidades", fmt: "#,##0", rotulos: true, dest: 0 },
+      { tipo: "bar", titulo: estT.length ? "Estado líder: " + est[0].k + " · " + pct(est[0].v, res.fat) + " do faturamento" : "Faturamento por estado", col: 14, colV: 15, cats: col(estT, 0), vals: col(estT, 1), nome: "Faturamento", fmt: RM, rotulos: true, dest: 0 },
+      { tipo: "pie", titulo: pgT.length ? pg[0].k + " concentra " + pct(pg[0].v, res.fat) + " do faturamento" : "Formas de pagamento", col: 18, colV: 19, cats: col(pgT, 0), vals: col(pgT, 1), nome: "Faturamento", fmt: RM },
+      { tipo: "pie", titulo: rgT.length ? regs[0].k + " lidera: " + pct(regs[0].v, totReg) + " do faturamento" : "Faturamento por região", col: 22, colV: 23, cats: col(rgT, 0), vals: col(rgT, 1), nome: "Faturamento", fmt: RM }
+    ].filter(function (g) { return g.cats.length > 0; });
+
+    /* ---- aba Resumo ---- */
+    var NOMEST = { canc: "Cancelados", inc: "Incompletos", pend: "Pagamento pendente", janela: "Janela de cancelamento" };
+    var fora = Object.keys(VER).filter(function (k) { return !VER[k]; }).map(function (k) { return NOMEST[k]; });
+    var temFora = R.some(function (o) { return FORA[o.status]; });
+    var gerado = new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: TZ });
+   var nota = "Fonte: VTEX e pedidos manuais · Faturamento real = valor do pedido − custo do frete (% por estado) · Gerado em " + gerado + " · " + (fora.length ? "Não inclui: " + fora.join(", ") : "Todos os status incluídos") + (BUSCA.trim() ? " · Busca: “" + BUSCA.trim() + "”" : "") + (temFora ? " · Cancelados e incompletos aparecem em cinza na aba Pedidos" : "");
+    var kl = function (t) { return [[t, K.kl], ["", K.kl]]; };
+   var lab = [].concat(kl("FATURAMENTO BRUTO"), kl("FATURAMENTO REAL"), kl("PEDIDOS"), kl("TICKET MÉDIO"), kl("UNIDADES VENDIDAS"), kl("MELHOR DIA"));
+   var val = [[cent(res.fat), K.kdin], ["", K.kdin], [cent(res.real), K.kdin], ["", K.kdin], [res.n, K.kint], ["", K.kint], [cent(res.tk), K.kdin], ["", K.kdin], [res.un, K.kint], ["", K.kint], [melhor, K.ktxt], ["", K.ktxt]];
+    var mer = []; ["A:B", "C:D", "E:F", "G:H", "I:J", "K:L"].forEach(function (p) { var a = p.split(":"); mer.push(a[0] + "5:" + a[1] + "5"); mer.push(a[0] + "6:" + a[1] + "6"); });
+    var resumoX = xaba([
+      [["MAD.U · Pedidos", K.tit]],
+      [[$("rotulo").textContent, K.sub]],
+      [[nota, K.nota]],
+      [], lab, val
+    ], { cor: "FFA028", sel: true, desenho: true, merge: mer, alt: { 1: 38, 5: 20, 6: 40 }, larg: [12.5, 12.5, 12.5, 12.5, 12.5, 12.5, 12.5, 12.5, 12.5, 12.5, 12.5, 12.5] });
+    var anc1 = G.map(function (g, i) {
+      if (i === 0) return xancora(i, 0, 7, 12, 25, 0);
+      var j = i - 1, r1 = 26 + 19 * Math.floor(j / 2);
+      return j % 2 === 0 ? xancora(i, 0, r1, 6, r1 + 18, 0) : xancora(i, 6, r1, 12, r1 + 18, 76200);
+    });
+
+    /* ---- aba Evolução mensal (toda a base, respeita só o filtro de status) ---- */
+var mm = {};
+base.filter(valido).forEach(function (o) {
+  var k = o.dia.slice(0, 7), x = mm[k] || (mm[k] = { v: 0, n: 0, un: 0, c: 0 });
+  x.v += o.valor; x.c += custoFrete(o); x.n++; o.itens.forEach(function (i) { x.un += i.qtd; });
+});
+var mk = Object.keys(mm).sort(), mesAtual = hoje().slice(0, 7);
+var mes = mk.map(function (k, i) {
+  var x = mm[k], ant = i ? mm[mk[i - 1]] : null, re = x.v - x.c, ra = ant ? ant.v - ant.c : 0;
+  return { rot: MESES[+k.slice(5, 7) - 1].slice(0, 3) + "/" + k.slice(2, 4) + (k === mesAtual ? "*" : ""), v: cent(x.v), real: cent(re), n: x.n, un: x.un, tk: cent(x.n ? x.v / x.n : 0), parcial: k === mesAtual, vr: ra > 0 ? (re - ra) / ra : null };
+});
+var E = [
+  [["Evolução mensal", K.tit]],
+  [["Todos os meses da base, sem o filtro de período. Respeita os filtros de status. Faturamento real = valor do pedido − custo do frete.", K.sub]],
+  [],
+  ["Mês", "Pedidos", "Faturamento", "Faturamento real", "Ticket médio", "Unidades", "Variação do real"].map(function (h) { return [h, K.cab]; })
+];
+mes.forEach(function (m) {
+  E.push([[m.rot, K.txt], [m.n, K.int], [m.v, K.din], [m.real, K.din], [m.tk, K.din], [m.un, K.int],
+    m.parcial ? ["parcial", K.txt2] : m.vr === null ? ["", K.txt2] : [m.vr, m.vr >= 0 ? K.up : K.down]]);
+});
+if (mes.some(function (m) { return m.parcial; })) { E.push([]); E.push([["* Mês em andamento: a variação aparece quando o mês fecha.", K.nota]]); }
+var bm = argmax(mes.map(function (m) { return m.real; }));
+var bn = argmax(mes.map(function (m) { return m.n; }));
+var GM = mes.length ? [
+  { tipo: "col", aba: "Evolução mensal", r0: 5, titulo: bm >= 0 ? "Faturamento real por mês · melhor: " + mes[bm].rot.replace("*", "") + " (" + BRL.format(mes[bm].real) + ")" : "Faturamento real por mês", col: 0, colV: 3, cats: mes.map(function (m) { return m.rot; }), vals: mes.map(function (m) { return m.real; }), nome: "Faturamento real", fmt: RM, fmtEixo: ABREV, rotulos: mes.length <= 12, dest: bm },
+  { tipo: "col", aba: "Evolução mensal", r0: 5, titulo: "Pedidos por mês", col: 0, colV: 1, cats: mes.map(function (m) { return m.rot; }), vals: mes.map(function (m) { return m.n; }), nome: "Pedidos", fmt: "#,##0", rotulos: mes.length <= 12, dest: bn }
+] : [];
+var evolX = xaba(E, { cor: "FFA028", desenho: GM.length > 0, alt: { 1: 38, 4: 30 }, cf: mes.length ? [xbarras("D5:D" + (4 + mes.length), 1)] : null, larg: [14, 11, 18, 18, 16, 12, 22, 3, 9, 9, 9, 9, 9, 9, 9, 9, 9] });
+var anc2 = GM.map(function (g, i) { return i === 0 ? xancora(i, 8, 3, 17, 20, 0) : xancora(i, 8, 21, 17, 38, 0); });
+
+    /* ---- aba Pedidos (cancelados e incompletos em cinza) ---- */
+    var cab = ["Pedido", "Data e hora", "Status", "Valor total", "Custo do frete", "Faturamento real", "Estado", "Cidade", "Pagamento", "Parcelas", "Cupom", "Unidades", "Itens do pedido", "Subtotal dos itens", "Frete", "Descontos", "Cliente", "Tipo de documento", "Documento", "Telefone", "E-mail", "CEP", "Rua", "Número", "Complemento", "Bairro", "Envio", "Transportadora", "Entrega estimada", "Pedido MAD.U", "Pedido NEO", "ID Pagar.me", "Razão social", "Nome fantasia", "Inscrição estadual"];
+    var P = [cab.map(function (h) { return [h, K.cab]; })];
+    R.forEach(function (o) {
+      var cn = !!FORA[o.status], un = 0, sub = 0;
+      o.itens.forEach(function (i) { un += i.qtd; sub += i.qtd * i.preco; });
+      var tx = function (v) { return [v, cn ? K.cTxt : K.txt]; };
+      var dn = function (v) { return [cent(v || 0), cn ? K.cDin : K.din]; };
+      P.push([tx(o.id), [serial(o.data), cn ? K.cDt : K.dt], tx(STATUS[o.status] || o.status), dn(o.valor), dn(custoFrete(o)), dn(o.valor - custoFrete(o)), tx(o.estado), tx(o.cidade), tx(o.pagamento), [o.parcelas || 1, cn ? K.cInt : K.int], tx(o.cupom), [un, cn ? K.cInt : K.int],
+        tx(o.itens.map(function (x) { return x.qtd + "× " + (x.nome || x.ref); }).join(" | ")), dn(sub), dn(o.frete), dn(o.desconto),
+        tx(o.cliente), tx(o.tipoDoc), tx(o.documento), tx(o.telefone), tx(o.email), tx(o.cep), tx(o.rua), tx(o.numero), tx(o.complemento), tx(o.bairro), tx(o.envio), tx(o.transportadora),
+        o.entrega ? [serial(o.entrega), cn ? K.cData : K.data] : tx(""), tx(maduDe(o)), tx(neoDe(o)), tx(o.pagarmeId), tx(o.razaoSocial), tx(o.nomeFantasia), tx(o.ie)]);
+    });
+    var pedidosX = xaba(P, { cor: "111827", cong: 1, congCol: 1, filtro: "A1:" + colL(cab.length - 1) + P.length, alt: { 1: 34 },
+      larg: [22, 17, 24, 15, 15, 17, 9, 18, 18, 9, 14, 10, 60, 17, 12, 14, 26, 12, 18, 16, 28, 11, 30, 9, 16, 18, 14, 16, 16, 14, 14, 22, 26, 22, 18] });
+
+    /* ---- aba Itens vendidos ---- */
+    var I = [["#", "Item", "Ref./SKU", "Unidades", "Faturamento", "Preço médio", "% do faturamento"].map(function (h) { return [h, K.cab]; })];
+    itens.forEach(function (x, i) {
+      I.push([[i + 1, K.int], [x.nome, K.txt], [x.ref, K.txt2], [x.qtd, K.int], [cent(x.valor), K.din], [cent(x.qtd ? x.valor / x.qtd : 0), K.din], [totItens ? x.valor / totItens : 0, K.pct]]);
+    });
+    var itensX = xaba(I, { cor: "111827", cong: 1, filtro: "A1:G" + I.length, alt: { 1: 30 }, cf: [xbarras("D2:D" + I.length, 1)], larg: [6, 60, 16, 12, 17, 15, 17] });
+    var baseX = xaba(B, { cor: "9CA3AF", cong: 1, larg: larB, alt: { 1: 34 } });
+
+    /* ---- empacota ---- */
+    var CT = "application/vnd.openxmlformats-officedocument.";
+    var RS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+    var head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+    var nG = G.length, nM = GM.length;
+    var ct = head + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/xl/workbook.xml" ContentType="' + CT + 'spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="' + CT + 'spreadsheetml.styles+xml"/>' +
+      [1, 2, 3, 4, 5].map(function (n) { return '<Override PartName="/xl/worksheets/sheet' + n + '.xml" ContentType="' + CT + 'spreadsheetml.worksheet+xml"/>'; }).join("") +
+      '<Override PartName="/xl/drawings/drawing1.xml" ContentType="' + CT + 'drawing+xml"/>' + (nM ? '<Override PartName="/xl/drawings/drawing2.xml" ContentType="' + CT + 'drawing+xml"/>' : '') +
+      G.concat(GM).map(function (_, i) { return '<Override PartName="/xl/charts/chart' + (i + 1) + '.xml" ContentType="' + CT + 'drawingml.chart+xml"/>'; }).join("") + '</Types>';
+    var rels = function (L) { return head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + L.map(function (r) { return '<Relationship Id="' + r[0] + '" Type="' + RS + '/' + r[1] + '" Target="' + r[2] + '"/>'; }).join("") + '</Relationships>'; };
+    var wb = head + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="' + RS + '"><bookViews><workbookView/></bookViews><sheets><sheet name="Resumo" sheetId="1" r:id="rId1"/><sheet name="Evolução mensal" sheetId="2" r:id="rId2"/><sheet name="Pedidos" sheetId="3" r:id="rId3"/><sheet name="Itens vendidos" sheetId="4" r:id="rId4"/><sheet name="Base dos gráficos" sheetId="5" r:id="rId5"/></sheets></workbook>';
+
+    var z = new JSZ();
+    z.file("[Content_Types].xml", ct);
+    z.file("_rels/.rels", rels([["rId1", "officeDocument", "xl/workbook.xml"]]));
+    z.file("xl/workbook.xml", wb);
+    z.file("xl/_rels/workbook.xml.rels", rels([["rId1", "worksheet", "worksheets/sheet1.xml"], ["rId2", "worksheet", "worksheets/sheet2.xml"], ["rId3", "worksheet", "worksheets/sheet3.xml"], ["rId4", "worksheet", "worksheets/sheet4.xml"], ["rId5", "worksheet", "worksheets/sheet5.xml"], ["rId6", "styles", "styles.xml"]]));
+    z.file("xl/styles.xml", xestilos());
+    z.file("xl/worksheets/sheet1.xml", resumoX);
+    z.file("xl/worksheets/_rels/sheet1.xml.rels", rels([["rId1", "drawing", "../drawings/drawing1.xml"]]));
+    z.file("xl/worksheets/sheet2.xml", evolX);
+    if (nM) z.file("xl/worksheets/_rels/sheet2.xml.rels", rels([["rId1", "drawing", "../drawings/drawing2.xml"]]));
+    z.file("xl/worksheets/sheet3.xml", pedidosX);
+    z.file("xl/worksheets/sheet4.xml", itensX);
+    z.file("xl/worksheets/sheet5.xml", baseX);
+    z.file("xl/drawings/drawing1.xml", xdesenho(anc1));
+    z.file("xl/drawings/_rels/drawing1.xml.rels", rels(G.map(function (_, i) { return ["rId" + (i + 1), "chart", "../charts/chart" + (i + 1) + ".xml"]; })));
+    if (nM) {
+      z.file("xl/drawings/drawing2.xml", xdesenho(anc2));
+      z.file("xl/drawings/_rels/drawing2.xml.rels", rels(GM.map(function (_, i) { return ["rId" + (i + 1), "chart", "../charts/chart" + (nG + i + 1) + ".xml"]; })));
+    }
+    G.concat(GM).forEach(function (g, i) { z.file("xl/charts/chart" + (i + 1) + ".xml", xgraf(g)); });
+
+    var blob = await z.generateAsync({ type: "blob", compression: "DEFLATE", mimeType: CT + "spreadsheetml.sheet" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "pedidos-madu-" + hoje() + ".xlsx";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  } catch (x) {
+    alert(x.message === "zip" ? "Não foi possível carregar o gerador de Excel. Confira a internet e tente de novo." : "Não foi possível gerar o Excel (" + x.message + ").");
+  }
+  btn.disabled = false; btn.textContent = rotuloBtn;
+}
+/* ===== fim do Excel ===== */
+function xe(s) { return String(s == null ? "" : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function colL(n) { var s = ""; n++; while (n > 0) { var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = (n - m - 1) / 26 | 0; } return s; }
+function serial(iso) {
+  if (!iso) return null;
+  var p = new Date(iso).toLocaleString("sv-SE", { timeZone: TZ }).match(/\d+/g);
+  if (!p || p.length < 6) return null;
+  return Date.UTC(+p[0], p[1] - 1, +p[2], +p[3], +p[4], +p[5]) / 864e5 + 25569;
+}
+var XS = { cab: 1, din: 2, dt: 3, int: 4, tit: 5, sub: 6, kl: 7, kdin: 8, kint: 9, neg: 12, ktxt: 13 };
+function xcel(r, c, v, s) {
+  var ref = colL(c) + r, st = s ? ' s="' + s + '"' : "";
+  if (v === null || v === undefined || v === "") return s ? '<c r="' + ref + '"' + st + '/>' : "";
+  if (typeof v === "number") return isFinite(v) ? '<c r="' + ref + '"' + st + '><v>' + v + '</v></c>' : "";
+  return '<c r="' + ref + '"' + st + ' t="inlineStr"><is><t xml:space="preserve">' + xe(v) + '</t></is></c>';
+}
+function xaba(linhas, o) {
+  o = o || {};
+  var x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">';
+  x += '<sheetPr>' + (o.cor ? '<tabColor rgb="FF' + o.cor + '"/>' : '') + '</sheetPr>';
+  x += '<sheetViews><sheetView workbookViewId="0"' + (o.semGrade ? ' showGridLines="0"' : '') + (o.sel ? ' tabSelected="1"' : '') + '>';
+  if (o.cong) x += '<pane ySplit="' + o.cong + '" topLeftCell="A' + (o.cong + 1) + '" activePane="bottomLeft" state="frozen"/>';
+  x += '</sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>';
+  if (o.larg) x += '<cols>' + o.larg.map(function (w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join("") + '</cols>';
+  x += '<sheetData>';
+  linhas.forEach(function (L, i) {
+    var r = i + 1, h = o.alt && o.alt[r];
+    x += '<row r="' + r + '"' + (h ? ' ht="' + h + '" customHeight="1"' : '') + '>';
+    L.forEach(function (c, j) { if (c === null || c === undefined) return; x += Array.isArray(c) ? xcel(r, j, c[0], c[1]) : xcel(r, j, c, 0); });
+    x += '</row>';
+  });
+  x += '</sheetData>';
+  if (o.filtro) x += '<autoFilter ref="' + o.filtro + '"/>';
+  if (o.merge && o.merge.length) x += '<mergeCells count="' + o.merge.length + '">' + o.merge.map(function (m) { return '<mergeCell ref="' + m + '"/>'; }).join("") + '</mergeCells>';
+  x += '<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/>';
+  if (o.desenho) x += '<drawing r:id="rId1"/>';
+  return x + '</worksheet>';
+}
+var XPAL = ["FFA028", "8282C8", "4CC38A", "4DABF7", "F783AC", "FFD166", "A0A0A0", "E8590C"];
+var XBASE = "'Base dos gráficos'!";
+function xref(c, r1, r2) { return XBASE + "$" + colL(c) + "$" + r1 + ":$" + colL(c) + "$" + r2; }
+function xTxt(a) { return '<c:strCache><c:ptCount val="' + a.length + '"/>' + a.map(function (v, i) { return '<c:pt idx="' + i + '"><c:v>' + xe(v) + '</c:v></c:pt>'; }).join("") + '</c:strCache>'; }
+function xNum(a, f) { return '<c:numCache><c:formatCode>' + xe(f) + '</c:formatCode><c:ptCount val="' + a.length + '"/>' + a.map(function (v, i) { return '<c:pt idx="' + i + '"><c:v>' + v + '</c:v></c:pt>'; }).join("") + '</c:numCache>'; }
+function xgraf(g) {
+  var r2 = g.cats.length + 1, pie = g.tipo === "pie", hz = g.tipo === "bar", fmt = g.fmt || "General";
+  var tx = '<c:tx><c:strRef><c:f>' + XBASE + '$' + colL(g.colV) + '$1</c:f>' + xTxt([g.nome]) + '</c:strRef></c:tx>';
+  var cat = '<c:cat><c:strRef><c:f>' + xref(g.col, 2, r2) + '</c:f>' + xTxt(g.cats) + '</c:strRef></c:cat>';
+  var val = '<c:val><c:numRef><c:f>' + xref(g.colV, 2, r2) + '</c:f>' + xNum(g.vals, fmt) + '</c:numRef></c:val>';
+  var rot = '<c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="900"/></a:pPr><a:endParaRPr lang="pt-BR"/></a:p></c:txPr>';
+  var plot;
+  if (pie) {
+    var pts = g.cats.map(function (_, i) { return '<c:dPt><c:idx val="' + i + '"/><c:bubble3D val="0"/><c:spPr><a:solidFill><a:srgbClr val="' + XPAL[i % XPAL.length] + '"/></a:solidFill></c:spPr></c:dPt>'; }).join("");
+    plot = '<c:pieChart><c:varyColors val="1"/><c:ser><c:idx val="0"/><c:order val="0"/>' + tx + pts +
+      '<c:dLbls><c:numFmt formatCode="0%" sourceLinked="0"/><c:spPr><a:noFill/></c:spPr>' + rot + '<c:dLblPos val="bestFit"/><c:showLegendKey val="0"/><c:showVal val="0"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="1"/><c:showBubbleSize val="0"/><c:showLeaderLines val="1"/></c:dLbls>' +
+      cat + val + '</c:ser><c:firstSliceAng val="0"/></c:pieChart>';
+  } else {
+    var dl = g.rotulos ? '<c:dLbls><c:numFmt formatCode="' + xe(fmt) + '" sourceLinked="0"/><c:spPr><a:noFill/></c:spPr>' + rot + '<c:dLblPos val="outEnd"/><c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls>' : '';
+    plot = '<c:barChart><c:barDir val="' + (hz ? 'bar' : 'col') + '"/><c:grouping val="clustered"/><c:varyColors val="0"/><c:ser><c:idx val="0"/><c:order val="0"/>' + tx +
+      '<c:spPr><a:solidFill><a:srgbClr val="FFA028"/></a:solidFill></c:spPr><c:invertIfNegative val="0"/>' + dl + cat + val +
+      '</c:ser><c:gapWidth val="' + (g.cats.length > 40 ? 20 : 60) + '"/><c:axId val="111"/><c:axId val="112"/></c:barChart>' +
+      '<c:catAx><c:axId val="111"/><c:scaling><c:orientation val="' + (hz ? 'maxMin' : 'minMax') + '"/></c:scaling><c:delete val="0"/><c:axPos val="' + (hz ? 'l' : 'b') + '"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/>' + rot + '<c:crossAx val="112"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx>' +
+      '<c:valAx><c:axId val="112"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="' + (hz ? 'b' : 'l') + '"/><c:majorGridlines><c:spPr><a:ln w="6350"><a:solidFill><a:srgbClr val="E3E3E3"/></a:solidFill></a:ln></c:spPr></c:majorGridlines><c:numFmt formatCode="' + xe(fmt) + '" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/>' + rot + '<c:crossAx val="111"/><c:crosses val="' + (hz ? 'max' : 'autoZero') + '"/><c:crossBetween val="between"/></c:valAx>';
+  }
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><c:roundedCorners val="0"/><c:chart><c:title><c:tx><c:rich><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="1300" b="1"/></a:pPr><a:r><a:rPr lang="pt-BR" sz="1300" b="1"/><a:t>' + xe(g.titulo) + '</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/></c:title><c:autoTitleDeleted val="0"/><c:plotArea><c:layout/>' + plot + '</c:plotArea>' +
+    (pie ? '<c:legend><c:legendPos val="r"/><c:overlay val="0"/></c:legend>' : '') +
+    '<c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart><c:spPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:ln w="9525"><a:solidFill><a:srgbClr val="E3E3E3"/></a:solidFill></a:ln></c:spPr></c:chartSpace>';
+}
+function xancora(i, c1, r1, c2, r2, off) {
+  return '<xdr:twoCellAnchor><xdr:from><xdr:col>' + c1 + '</xdr:col><xdr:colOff>' + (off || 0) + '</xdr:colOff><xdr:row>' + r1 + '</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:to><xdr:col>' + c2 + '</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>' + r2 + '</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to>' +
+    '<xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr id="' + (i + 2) + '" name="Gráfico ' + (i + 1) + '"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr><xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" r:id="rId' + (i + 1) + '"/></a:graphicData></a:graphic></xdr:graphicFrame><xdr:clientData/></xdr:twoCellAnchor>';
+}
+var XESTILOS = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+  '<numFmts count="5"><numFmt numFmtId="164" formatCode="&quot;R$&quot; #,##0.00"/><numFmt numFmtId="165" formatCode="dd/mm/yyyy hh:mm"/><numFmt numFmtId="166" formatCode="dd/mm/yyyy"/><numFmt numFmtId="167" formatCode="0.0%"/><numFmt numFmtId="168" formatCode="#,##0"/></numFmts>' +
+  '<fonts count="6"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FF111111"/><name val="Calibri"/></font><font><b/><sz val="18"/><color rgb="FF111111"/><name val="Calibri"/></font><font><b/><sz val="10"/><color rgb="FF6B5B45"/><name val="Calibri"/></font><font><b/><sz val="15"/><color rgb="FF111111"/><name val="Calibri"/></font><font><sz val="10"/><color rgb="FF6B5B45"/><name val="Calibri"/></font></fonts>' +
+  '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFA028"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFF4E3"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+  '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFE0C9A6"/></left><right style="thin"><color rgb="FFE0C9A6"/></right><top style="thin"><color rgb="FFE0C9A6"/></top><bottom style="thin"><color rgb="FFE0C9A6"/></bottom><diagonal/></border></borders>' +
+  '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+  '<cellXfs count="14">' +
+  '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+  '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
+  '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
+  '<xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
+  '<xf numFmtId="168" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
+  '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+  '<xf numFmtId="0" fontId="5" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+  '<xf numFmtId="0" fontId="3" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
+  '<xf numFmtId="164" fontId="4" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
+  '<xf numFmtId="168" fontId="4" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
+  '<xf numFmtId="166" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
+  '<xf numFmtId="167" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
+  '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+  '<xf numFmtId="0" fontId="1" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
+  '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+
+async function excel() {
+  var R = pedidos.R || [], btn = $("btnXls");
+  if (!R.length) { alert("Não há pedidos neste período para exportar."); return; }
+  var rotulo = btn.textContent;
+  btn.disabled = true; btn.textContent = "Gerando…";
+  try {
+    var JSZ = await carregaZip();
+    var RS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+    var desc = function (a, b) { return b.v - a.v; };
+    var trunca = function (s) { s = String(s || ""); return s.length > 45 ? s.slice(0, 44) + "…" : s; };
+
+    /* ---- cálculos ---- */
+    var iv = intervalo(), seq = [];
+    for (var d = iv[0]; d <= iv[1] && seq.length < 800; d = soma(d, 1)) seq.push(d);
+    var res = resumo(R), pd = {};
+    R.forEach(function (o) { var x = pd[o.dia] || (pd[o.dia] = { v: 0, n: 0 }); x.v += o.valor; x.n++; });
+    var ano = seq.length > 330;
+    var dias = seq.map(function (s) { var x = pd[s] || { v: 0, n: 0 }; return [br(s, ano), cent(x.v), x.n]; });
+
+    var occ = [0, 0, 0, 0, 0, 0, 0], sf = [0, 0, 0, 0, 0, 0, 0], sn = [0, 0, 0, 0, 0, 0, 0];
+    seq.forEach(function (s) { occ[dsem(s)]++; });
+    R.forEach(function (o) { var w = dsem(o.dia); sf[w] += o.valor; sn[w]++; });
+    var sem = [1, 2, 3, 4, 5, 6, 0].map(function (w) { return [SEMANA[w], cent(occ[w] ? sf[w] / occ[w] : 0), sn[w], cent(sn[w] ? sf[w] / sn[w] : 0)]; });
+
+    var mp = {};
+    R.forEach(function (o) { o.itens.forEach(function (it) {
+      var k = it.ref || it.nome, x = mp[k] || (mp[k] = { nome: it.nome || it.ref, ref: it.ref || "", qtd: 0, valor: 0 });
+      x.qtd += it.qtd; x.valor += it.qtd * it.preco;
+    }); });
+    var itens = Object.keys(mp).map(function (k) { return mp[k]; }).sort(function (a, b) { return b.qtd - a.qtd; });
+    var totItens = itens.reduce(function (s, x) { return s + x.valor; }, 0);
+
+    var est = agrupar(R, function (o) { return o.estado || "Sem informação"; });
+    var pg = agrupar(R, function (o) { return o.pagamento || "Sem informação"; });
+    if (pg.length > 7) {
+      var out = pg.slice(6).reduce(function (a, x) { return { v: a.v + x.v, n: a.n + x.n }; }, { v: 0, n: 0 });
+      pg = pg.slice(0, 6).concat([{ k: "Outros", v: out.v, n: out.n }]);
+    }
+    var rg = {};
+    R.forEach(function (o) { var k = UF2R[String(o.estado || "").toUpperCase()]; if (!k) return; var x = rg[k] || (rg[k] = { v: 0, n: 0 }); x.v += o.valor; x.n++; });
+    var regs = Object.keys(rg).map(function (k) { return { k: REGS[k].nome, v: rg[k].v, n: rg[k].n }; }).sort(desc);
+
+    /* ---- aba Base dos gráficos ---- */
+    var B = [];
+    function put(r, c, v, s) { (B[r] = B[r] || [])[c] = s ? [v, s] : v; }
+    function bloco(c0, cab, linhas, e) {
+      cab.forEach(function (h, k) { put(0, c0 + k, h, XS.cab); });
+      linhas.forEach(function (L, i) { L.forEach(function (v, k) { put(i + 1, c0 + k, v, e[k]); }); });
+    }
+    var top10 = itens.slice(0, 10).map(function (x) { return [trunca(x.nome), x.qtd, cent(x.valor)]; });
+    var estT = est.slice(0, 10).map(function (x) { return [x.k, cent(x.v), x.n]; });
+    var pgT = pg.map(function (x) { return [x.k, cent(x.v), x.n]; });
+    var rgT = regs.map(function (x) { return [x.k, cent(x.v), x.n]; });
+    bloco(0, ["Dia", "Faturamento", "Pedidos"], dias, [0, XS.din, XS.int]);
+    bloco(4, ["Dia da semana", "Faturamento médio por dia", "Pedidos", "Ticket médio"], sem, [0, XS.din, XS.int, XS.din]);
+    bloco(9, ["Item", "Unidades", "Faturamento"], top10, [0, XS.int, XS.din]);
+    bloco(13, ["Estado", "Faturamento", "Pedidos"], estT, [0, XS.din, XS.int]);
+    bloco(17, ["Pagamento", "Faturamento", "Pedidos"], pgT, [0, XS.din, XS.int]);
+    bloco(21, ["Região", "Faturamento", "Pedidos"], rgT, [0, XS.din, XS.int]);
+    var larB = []; for (var q = 0; q < 24; q++) larB.push([4, 8, 12, 16, 20].indexOf(q) > -1 ? 22 : ([3, 7, 12, 16, 20].indexOf(q) > -1 ? 3 : 16));
+    larB[9] = 40; larB[8] = 3; larB[12] = 3; larB[16] = 3; larB[20] = 3; larB[3] = 3; larB[4] = 18; larB[13] = 14; larB[17] = 20; larB[21] = 16;
+
+    /* ---- gráficos ---- */
+    var RM = '"R$" #,##0';
+    function col(L, k) { return L.map(function (r) { return r[k]; }); }
+    var G = [
+      { tipo: "col", titulo: "Faturamento por dia", col: 0, colV: 1, cats: col(dias, 0), vals: col(dias, 1), nome: "Faturamento", fmt: RM },
+      { tipo: "col", titulo: "Pedidos por dia", col: 0, colV: 2, cats: col(dias, 0), vals: col(dias, 2), nome: "Pedidos", fmt: "0" },
+      { tipo: "col", titulo: "Faturamento médio por dia da semana", col: 4, colV: 5, cats: col(sem, 0), vals: col(sem, 1), nome: "Faturamento médio por dia", fmt: RM, rotulos: true },
+      { tipo: "bar", titulo: "Top 10 itens mais vendidos (unidades)", col: 9, colV: 10, cats: col(top10, 0), vals: col(top10, 1), nome: "Unidades", fmt: "#,##0", rotulos: true },
+      { tipo: "bar", titulo: "Faturamento por estado (top 10)", col: 13, colV: 14, cats: col(estT, 0), vals: col(estT, 1), nome: "Faturamento", fmt: RM, rotulos: true },
+      { tipo: "pie", titulo: "Formas de pagamento (faturamento)", col: 17, colV: 18, cats: col(pgT, 0), vals: col(pgT, 1), nome: "Faturamento", fmt: RM },
+      { tipo: "pie", titulo: "Faturamento por região", col: 21, colV: 22, cats: col(rgT, 0), vals: col(rgT, 1), nome: "Faturamento", fmt: RM }
+    ].filter(function (g) { return g.cats.length > 0; });
+
+    /* ---- aba Resumo ---- */
+    var melhor = "—";
+    if (dias.length) {
+      var bi = 0; dias.forEach(function (x, i) { if (x[1] > dias[bi][1]) bi = i; });
+      if (dias[bi][1] > 0) melhor = SEMANA[dsem(seq[bi])].slice(0, 3) + " " + br(seq[bi]) + " · " + BRL.format(dias[bi][1]);
+    }
+    var lider = est.length ? est[0].k + " · " + BRL.format(est[0].v) : "—";
+    var NOMEST = { canc: "Cancelados", inc: "Incompletos", pend: "Pagamento pendente", janela: "Janela de cancelamento" };
+    var fora = Object.keys(VER).filter(function (k) { return !VER[k]; }).map(function (k) { return NOMEST[k]; });
+    var gerado = new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: TZ });
+    var nota = "Gerado em " + gerado + " · " + (fora.length ? "Não inclui: " + fora.join(", ") : "Todos os status incluídos") + (BUSCA.trim() ? " · Busca: “" + BUSCA.trim() + "”" : "");
+    var K = XS;
+    var lab = [["Faturamento", K.kl], ["", K.kl], ["Pedidos", K.kl], ["", K.kl], ["Ticket médio", K.kl], ["", K.kl], ["Unidades vendidas", K.kl], ["", K.kl], ["Melhor dia", K.kl], ["", K.kl], ["Estado líder", K.kl], ["", K.kl]];
+    var val = [[cent(res.fat), K.kdin], ["", K.kdin], [res.n, K.kint], ["", K.kint], [cent(res.tk), K.kdin], ["", K.kdin], [res.un, K.kint], ["", K.kint], [melhor, K.ktxt], ["", K.ktxt], [lider, K.ktxt], ["", K.ktxt]];
+    var mer = []; ["A:B", "C:D", "E:F", "G:H", "I:J", "K:L"].forEach(function (p) { var a = p.split(":"); mer.push(a[0] + "5:" + a[1] + "5"); mer.push(a[0] + "6:" + a[1] + "6"); });
+    var resumo1 = xaba([
+      [["MAD.U · Pedidos", K.tit]],
+      [[$("rotulo").textContent, K.sub]],
+      [[nota, K.sub]],
+      [],
+      lab, val,
+      [["Os gráficos abaixo usam os dados da aba “Base dos gráficos” e podem ser editados no Excel.", K.sub]]
+    ], { cor: "FFA028", semGrade: true, sel: true, desenho: true, merge: mer, alt: { 1: 30, 5: 22, 6: 34 }, larg: [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12] });
+
+    var drawing = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="' + RS + '">';
+    G.forEach(function (g, i) {
+      if (i === 0) drawing += xancora(i, 0, 8, 12, 26, 0);
+      else { var j = i - 1, r1 = 27 + 19 * Math.floor(j / 2); drawing += j % 2 === 0 ? xancora(i, 0, r1, 6, r1 + 18, 0) : xancora(i, 6, r1, 12, r1 + 18, 76200); }
+    });
+    drawing += '</xdr:wsDr>';
+
+    /* ---- aba Pedidos ---- */
+    var cab = ["Pedido", "Data e hora", "Status", "Valor total", "Estado", "Cidade", "Pagamento", "Parcelas", "Cupom", "Unidades", "Itens do pedido", "Subtotal dos itens", "Frete", "Descontos", "Cliente", "Tipo de documento", "Documento", "Telefone", "E-mail", "CEP", "Rua", "Número", "Complemento", "Bairro", "Envio", "Transportadora", "Entrega estimada", "Pedido MAD.U", "Pedido NEO", "ID Pagar.me", "Razão social", "Nome fantasia", "Inscrição estadual"];
+    var P = [cab.map(function (h) { return [h, K.cab]; })];
+    R.forEach(function (o) {
+      var un = 0, sub = 0;
+      o.itens.forEach(function (i) { un += i.qtd; sub += i.qtd * i.preco; });
+      P.push([o.id, [serial(o.data), K.dt], STATUS[o.status] || o.status, [cent(o.valor), K.din], o.estado, o.cidade, o.pagamento, o.parcelas || 1, o.cupom, un,
+        o.itens.map(function (x) { return x.qtd + "× " + (x.nome || x.ref); }).join(" | "), [cent(sub), K.din], [cent(o.frete || 0), K.din], [cent(o.desconto || 0), K.din],
+        o.cliente, o.tipoDoc, o.documento, o.telefone, o.email, o.cep, o.rua, o.numero, o.complemento, o.bairro, o.envio, o.transportadora,
+        o.entrega ? [serial(o.entrega), 10] : null, maduDe(o), neoDe(o), o.pagarmeId, o.razaoSocial, o.nomeFantasia, o.ie]);
+    });
+    var pedidosX = xaba(P, { cor: "111111", cong: 1, filtro: "A1:" + colL(cab.length - 1) + P.length, alt: { 1: 32 },
+      larg: [22, 17, 24, 15, 9, 18, 18, 9, 14, 10, 60, 17, 12, 14, 26, 12, 18, 16, 28, 11, 30, 9, 16, 18, 14, 16, 16, 14, 14, 22, 26, 22, 18] });
+
+    /* ---- aba Itens vendidos ---- */
+    var I = [["#", "Item", "Ref./SKU", "Unidades", "Faturamento", "Preço médio", "% do faturamento"].map(function (h) { return [h, K.cab]; })];
+    itens.forEach(function (x, i) {
+      I.push([i + 1, x.nome, x.ref, [x.qtd, K.int], [cent(x.valor), K.din], [cent(x.qtd ? x.valor / x.qtd : 0), K.din], [totItens ? x.valor / totItens : 0, 11]]);
+    });
+    var itensX = xaba(I, { cor: "8282C8", cong: 1, filtro: "A1:G" + I.length, alt: { 1: 28 }, larg: [6, 60, 16, 12, 17, 15, 17] });
+    var baseX = xaba(B, { cor: "A0A0A0", cong: 1, larg: larB, alt: { 1: 32 } });
+
+    /* ---- empacota ---- */
+    var CT = "application/vnd.openxmlformats-officedocument.";
+    var ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/xl/workbook.xml" ContentType="' + CT + 'spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="' + CT + 'spreadsheetml.styles+xml"/>' +
+      [1, 2, 3, 4].map(function (n) { return '<Override PartName="/xl/worksheets/sheet' + n + '.xml" ContentType="' + CT + 'spreadsheetml.worksheet+xml"/>'; }).join("") +
+      '<Override PartName="/xl/drawings/drawing1.xml" ContentType="' + CT + 'drawing+xml"/>' +
+      G.map(function (_, i) { return '<Override PartName="/xl/charts/chart' + (i + 1) + '.xml" ContentType="' + CT + 'drawingml.chart+xml"/>'; }).join("") + '</Types>';
+    var head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+    var rels = function (L) { return head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + L.map(function (r) { return '<Relationship Id="' + r[0] + '" Type="' + RS + '/' + r[1] + '" Target="' + r[2] + '"/>'; }).join("") + '</Relationships>'; };
+    var wb = head + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="' + RS + '"><bookViews><workbookView/></bookViews><sheets><sheet name="Resumo" sheetId="1" r:id="rId1"/><sheet name="Pedidos" sheetId="2" r:id="rId2"/><sheet name="Itens vendidos" sheetId="3" r:id="rId3"/><sheet name="Base dos gráficos" sheetId="4" r:id="rId4"/></sheets></workbook>';
+
+    var z = new JSZ();
+    z.file("[Content_Types].xml", ct);
+    z.file("_rels/.rels", rels([["rId1", "officeDocument", "xl/workbook.xml"]]));
+    z.file("xl/workbook.xml", wb);
+    z.file("xl/_rels/workbook.xml.rels", rels([["rId1", "worksheet", "worksheets/sheet1.xml"], ["rId2", "worksheet", "worksheets/sheet2.xml"], ["rId3", "worksheet", "worksheets/sheet3.xml"], ["rId4", "worksheet", "worksheets/sheet4.xml"], ["rId5", "styles", "styles.xml"]]));
+    z.file("xl/styles.xml", XESTILOS);
+    z.file("xl/worksheets/sheet1.xml", resumo1);
+    z.file("xl/worksheets/_rels/sheet1.xml.rels", rels([["rId1", "drawing", "../drawings/drawing1.xml"]]));
+    z.file("xl/worksheets/sheet2.xml", pedidosX);
+    z.file("xl/worksheets/sheet3.xml", itensX);
+    z.file("xl/worksheets/sheet4.xml", baseX);
+    z.file("xl/drawings/drawing1.xml", drawing);
+    z.file("xl/drawings/_rels/drawing1.xml.rels", rels(G.map(function (_, i) { return ["rId" + (i + 1), "chart", "../charts/chart" + (i + 1) + ".xml"]; })));
+    G.forEach(function (g, i) { z.file("xl/charts/chart" + (i + 1) + ".xml", xgraf(g)); });
+
+    var blob = await z.generateAsync({ type: "blob", compression: "DEFLATE", mimeType: CT + "spreadsheetml.sheet" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "pedidos-madu-" + hoje() + ".xlsx";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  } catch (x) {
+    alert(x.message === "zip" ? "Não foi possível carregar o gerador de Excel. Confira a internet e tente de novo." : "Não foi possível gerar o Excel (" + x.message + ").");
+  }
+  btn.disabled = false; btn.textContent = rotulo;
+}
+/* ===== fim do Excel ===== */
+
+function mostrar(dados) {    PED = dados.pedidos; INICIO = dados.inicio ? ymd(dados.inicio) : "";
     montar();
     $("atual").textContent = "Atualizado em " + new Date(dados.atualizado).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: TZ });
     $("telaLogin").hidden = true; $("painel").hidden = false; $("barraF").hidden = false; $("btnSair").hidden = false; $("abas").hidden = false;
@@ -685,10 +1299,11 @@ it += (cnpj
   $("btnMais").addEventListener("click", function () { LIM += 15; pedidos(); });
  var tBusca;
   $("busca").addEventListener("input", function (e) { BUSCA = e.target.value; LIM = 15; clearTimeout(tBusca); tBusca = setTimeout(pedidos, 150); });
-  $("btnCsv").addEventListener("click", csv);
+$("btnCsv").addEventListener("click", csv);
+$("btnXls").addEventListener("click", excel);
 
     /* ===== Pedido manual ===== */
-var PED = [], MAN = [], NEO = {}, INICIO = "", SENHA = "", EDIT = "";
+var PED = [], MAN = [], NEO = {}, INICIO = "", SENHA = "", EDIT = "", FRETE = {};
 function neoDe(o) { return NEO[o.id] || o.neo || ""; }
     var MADU = {};
   function maduDe(o) { return MADU[o.id] || o.madu || ""; }
@@ -724,7 +1339,7 @@ function neoDe(o) { return NEO[o.id] || o.neo || ""; }
   var mainEl = document.querySelector("main");
   var nav = document.createElement("nav");
   nav.className = "abas"; nav.id = "abas"; nav.hidden = true; nav.setAttribute("aria-label", "Seções");
-  nav.innerHTML = '<button type="button" class="chip" data-a="painel" aria-pressed="true">Painel</button><button type="button" class="chip" data-a="man" aria-pressed="false">Pedido manual</button><button type="button" class="chip" data-a="metas" aria-pressed="false">Metas</button>';
+  nav.innerHTML = '<button type="button" class="chip" data-a="painel" aria-pressed="true">Painel</button><button type="button" class="chip" data-a="man" aria-pressed="false">Pedido manual</button><button type="button" class="chip" data-a="metas" aria-pressed="false">Metas</button><button type="button" class="chip" data-a="frete" aria-pressed="false">Frete real</button>';
   mainEl.prepend(nav);
   var sec = document.createElement("section");
   sec.id = "manual"; sec.hidden = true;
@@ -917,10 +1532,11 @@ function totalMan() {
 
   $("abas").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
-    var man = b.dataset.a === "man", mt = b.dataset.a === "metas";
+var man = b.dataset.a === "man", mt = b.dataset.a === "metas", fr = b.dataset.a === "frete";
     [].forEach.call($("abas").querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    $("painel").hidden = man || mt; $("barraF").hidden = man || mt; $("manual").hidden = !man; $("metasSec").hidden = !mt;
-    if (mt) pintaMetas();
+$("painel").hidden = man || mt || fr; $("barraF").hidden = man || mt || fr; $("manual").hidden = !man; $("metasSec").hidden = !mt; $("freteSec").hidden = !fr;
+if (mt) pintaMetas();
+    if (fr) pintaFrete();
     if (man) { pintaToken(); $("mData").max = hoje(); if (!$("mData").value) $("mData").value = hoje(); }
     window.scrollTo(0, 0);
   });
@@ -1177,6 +1793,69 @@ $("visEst").addEventListener("click", function (e) {
   $("blocoEst").querySelector("h2").textContent = reg ? "Regiões" : "Estados";
 });
 /* ===== fim das regiões ===== */
+
+/* ===== Faturamento real (frete por estado) ===== */
+function freteBloco(L, R) {
+  var box = $("realResumo"), lst = $("realLista"), nota = $("realNota");
+  $("k5s").textContent = R.frete > 0 ? "Frete: − " + BRL.format(R.frete) + " (" + pct(R.frete, R.fat) + ")" : "Configure o frete na aba Frete real";
+  if (!L.length) { box.innerHTML = "<p class='vazio'>Sem pedidos neste período.</p>"; lst.innerHTML = ""; nota.textContent = ""; return; }
+  var m = {}, sem = {}, semV = 0;
+  L.forEach(function (o) {
+    var uf = String(o.estado || "").toUpperCase() || "Sem informação", x = m[uf] || (m[uf] = { k: uf, b: 0, c: 0, n: 0 });
+    x.b += o.valor; x.c += custoFrete(o); x.n++;
+    if (!(pctFrete(o) > 0)) { sem[uf] = 1; semV += o.valor; }
+  });
+  var linhas = Object.keys(m).map(function (k) { var x = m[k]; x.v = x.b - x.c; return x; }).sort(function (a, b) { return b.v - a.v; });
+  var ret = R.fat ? R.real / R.fat * 100 : 0;
+  box.innerHTML = "<div class='real3'>" +
+    "<div><small>Faturamento bruto</small><b>" + BRL.format(R.fat) + "</b></div>" +
+    "<div><small>(−) Custo do frete · " + pct(R.frete, R.fat) + "</small><b class='neg'>− " + BRL.format(R.frete) + "</b></div>" +
+    "<div><small>Faturamento real</small><b>" + BRL.format(R.real) + "</b></div></div>" +
+    "<div class='trilho'><i style='width:" + Math.max(0, Math.min(100, ret)).toFixed(1) + "%'></i></div>" +
+    "<p class='leg'>De cada R$ 100 vendidos, ficam <b>" + BRL.format(ret) + "</b> depois do frete.</p>";
+  lista(lst, linhas.slice(0, 10), function (l) { return BRL.format(l.v); }, function (l) { return "bruto " + BRL.format(l.b) + " · frete " + pct(l.c, l.b); });
+  var ks = Object.keys(sem);
+  nota.textContent = ks.length ? "Sem % de frete configurado em: " + ks.slice(0, 12).join(", ") + " (" + BRL.format(semV) + " em vendas). Esses pedidos entram com frete zero. Configure na aba Frete real." : "";
+}
+
+var fs = document.createElement("section");
+fs.id = "freteSec"; fs.hidden = true;
+fs.innerHTML = "<div class='hero surge'><p class='eyebrow'>Faturamento real</p><h1>Custo do frete</h1><p class='sub'>Informe quantos % do valor do pedido vocês pagam de frete em cada estado. O painel desconta esse custo e mostra o faturamento real.</p></div>" +
+  "<form class='man' id='formFrete' novalidate>" +
+  Object.keys(REGS).map(function (k) {
+    return "<div class='fr-reg'><div class='fr-topo'><h2>" + REGS[k].nome + "</h2><label>Mesmo % para a região toda<input data-reg='" + k + "' inputmode='decimal' placeholder='0,0' autocomplete='off'></label></div><div class='ufs'>" +
+      REGS[k].ufs.map(function (u) { return "<label>" + u + "<input data-uf='" + u + "' inputmode='decimal' placeholder='0,0' autocomplete='off'></label>"; }).join("") + "</div></div>";
+  }).join("") +
+  "<button class='btn' type='submit' id='fSalvar'>Salvar fretes</button><p class='erro' id='fMsg' role='alert' hidden></p></form>";
+mainEl.appendChild(fs);
+
+function fAviso(t, ok) { var m = $("fMsg"); m.textContent = t; m.style.color = ok ? "var(--ok)" : ""; m.hidden = false; }
+function pintaFrete() {
+  [].forEach.call($("formFrete").querySelectorAll("input[data-uf]"), function (i) { var v = FRETE[i.dataset.uf]; i.value = v > 0 ? String(v).replace(".", ",") : ""; });
+  [].forEach.call($("formFrete").querySelectorAll("input[data-reg]"), function (i) { i.value = ""; });
+}
+$("formFrete").addEventListener("input", function (e) {
+  var r = e.target.dataset && e.target.dataset.reg; if (!r) return;
+  REGS[r].ufs.forEach(function (u) { $("formFrete").querySelector("input[data-uf='" + u + "']").value = e.target.value; });
+});
+$("formFrete").addEventListener("submit", async function (e) {
+  e.preventDefault(); $("fMsg").hidden = true;
+  var mapa = {}, ruim = false;
+  [].forEach.call($("formFrete").querySelectorAll("input[data-uf]"), function (i) {
+    var s = i.value.trim(); if (!s) return;
+    var v = num(s); if (!(v >= 0 && v <= 100)) { ruim = true; return; }
+    if (v > 0) mapa[i.dataset.uf] = Math.round(v * 100) / 100;
+  });
+  if (ruim) { fAviso("Use só números entre 0 e 100 (ex.: 8,5)."); return; }
+  var btn = $("fSalvar"); btn.disabled = true; btn.textContent = "Salvando…";
+  try {
+    FRETE = await salvarMan(function () { return mapa; }, "Frete real por estado", "data/frete.enc.json", {});
+    desenhar();
+    fAviso("Fretes salvos. Em outros aparelhos aparecem quando o site publicado atualizar (1 a 2 minutos).", true);
+  } catch (x) { fAviso(x.message === "sem-token" ? "Guarde primeiro o token do GitHub na aba Pedido manual." : (MSGM[x.message] || "Não foi possível salvar (" + x.message + ").")); }
+  btn.disabled = false; btn.textContent = "Salvar fretes";
+});
+/* ===== fim do faturamento real ===== */
   /* ===== fim do pedido manual ===== */
   var tip = $("tip");
   var tipT = "";
@@ -1206,9 +1885,10 @@ var dados = await abrir(senha); ULT = dados.atualizado; avisarNovos(dados.pedido
       lerCripto("data/manuais.enc.json?v=" + Date.now(), SENHA).catch(function () { return null; }),
       lerCripto("data/neo.enc.json?v=" + Date.now(), SENHA).catch(function () { return null; }),
       lerCripto("data/madu.enc.json?v=" + Date.now(), SENHA).catch(function () { return null; }),
-      lerCripto("data/metas.enc.json?v=" + Date.now(), SENHA).catch(function () { return null; })
+lerCripto("data/metas.enc.json?v=" + Date.now(), SENHA).catch(function () { return null; }),
+      lerCripto("data/frete.enc.json?v=" + Date.now(), SENHA).catch(function () { return null; })
     ]);
-    MAN = rs[0] || []; NEO = rs[1] || {}; MADU = rs[2] || {}; METASB = rs[3] || {};
+    MAN = rs[0] || []; NEO = rs[1] || {}; MADU = rs[2] || {}; METASB = rs[3] || {}; FRETE = rs[4] || {};
     montar();
 
     $("atual").textContent = "Atualizado em " + new Date(dados.atualizado).toLocaleString("pt-BR", {
@@ -1334,7 +2014,8 @@ window.addEventListener("online", checarAgora);
     if (rodando) return;
     var manual = document.getElementById("manual");
   var metasS = document.getElementById("metasSec");
-    if ((manual && !manual.hidden) || (metasS && !metasS.hidden)) return;
+var freteS = document.getElementById("freteSec");
+    if ((manual && !manual.hidden) || (metasS && !metasS.hidden) || (freteS && !freteS.hidden)) return;
     rodando = true;
     try {
       if (navigator.serviceWorker) {
