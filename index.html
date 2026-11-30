@@ -223,6 +223,10 @@ svg.lin-g .col-m{fill:var(--s1)}svg.lin-g .col-m.parc{opacity:.5}
 .calor{display:grid;grid-template-columns:34px repeat(8,minmax(0,1fr));gap:2px;font-size:.72rem;color:var(--suave);align-items:center}
 .calor .ch{text-align:center}.calor .cel{display:grid;place-items:center;height:34px;border-radius:6px;background:color-mix(in srgb,var(--s1) var(--p),var(--faixa));color:var(--tinta);font-weight:600}
 @media(max-width:600px){#dirSec .bloco{padding:20px 16px}.tab th,.tab td{padding:8px 4px;font-size:.74rem}#dirMeses .tab :is(td,th):is(:nth-child(3),:nth-child(4),:nth-child(5)){display:none}#dirMeses .tab td:last-child{white-space:normal}#dirAbc .tab :is(td,th):nth-child(3){display:none}#dirAbc td:first-child{min-width:90px}}
+.dots{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}
+.dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--suave);opacity:.5;box-sizing:border-box}
+.dots i.on{background:var(--ok);border-color:var(--ok);opacity:1}
+.fstat{min-height:40px;padding:0 14px;border:1px solid var(--linha);border-radius:999px;background:var(--faixa);font-size:.84rem;font-weight:600;max-width:100%}
 </style>
 </head>
 <body>
@@ -324,7 +328,14 @@ svg.lin-g .col-m{fill:var(--s1)}svg.lin-g .col-m.parc{opacity:.5}
       <section class="bloco"><div class="bloco-topo"><h2>Cupons</h2></div><ol class="rank" id="cupons"></ol></section>
       <section class="bloco larga">
         <div class="bloco-topo"><h2>Pedidos</h2>
-          <div class="acoes"><input class="busca" id="busca" type="search" placeholder="Buscar pedido, item, estado" aria-label="Buscar pedidos"><button type="button" class="btn" id="btnXls">Baixar Excel</button><button type="button" class="btn sec" id="btnCsv">Baixar CSV</button>
+          <div class="acoes"><input class="busca" id="busca" type="search" placeholder="Buscar pedido, item, estado" aria-label="Buscar pedidos"><select class="fstat" id="fLanc" aria-label="Filtrar por lançamento no ERP">
+  <option value="todos">Todos</option>
+  <option value="nenhum">Nada lançado</option>
+  <option value="madu">Só MAD.U, falta NEO</option>
+  <option value="completo">MAD.U + NEO</option>
+  <option value="neo">Só NEO, sem MAD.U</option>
+</select><button type="button" class="btn" id="btnXls">Baixar Excel</button>
+            <button type="button" class="btn sec" id="btnCsv">Baixar CSV</button>
         </div>
         <div class="peds" id="peds"></div>
         <button type="button" class="btn sec mais" id="btnMais" hidden></button>
@@ -710,9 +721,23 @@ x.qtd += it.qtd; x.valor += it.qtd * it.preco;
     }
     return o._s;
   }
+  var FL = "todos";
+function lanc(o) { var m = !!maduDe(o), n = !!neoDe(o); return m && n ? "completo" : m ? "madu" : n ? "neo" : "nenhum"; }
+function dots(o) {
+  var m = !!maduDe(o), n = !!neoDe(o);
+  return "<span class='dots' title='" + (m ? "MAD.U lançado" : "MAD.U pendente") + " · " + (n ? "NEO lançado" : "NEO pendente") + "'><i class='" + (m ? "on" : "") + "'></i><i class='" + (n ? "on" : "") + "'></i></span>";
+}
+function fLancAtualiza() {
+  var R0 = pedidos.R0 || [], C = { nenhum: 0, madu: 0, completo: 0, neo: 0 };
+  R0.forEach(function (o) { C[lanc(o)]++; });
+  var T = { todos: "Todos (" + R0.length + ")", nenhum: "Nada lançado (" + C.nenhum + ")", madu: "Só MAD.U, falta NEO (" + C.madu + ")", completo: "MAD.U + NEO (" + C.completo + ")", neo: "Só NEO, sem MAD.U (" + C.neo + ")" };
+  [].forEach.call($("fLanc").options, function (op) { op.textContent = T[op.value]; });
+}
   function pedidos() {
     var q = BUSCA.trim().toLowerCase();
-       var R = q ? LINHAS.filter(function (o) { return idx(o).indexOf(q) > -1; }) : LINHAS;
+var R0 = q ? LINHAS.filter(function (o) { return idx(o).indexOf(q) > -1; }) : LINHAS;
+pedidos.R0 = R0; fLancAtualiza();
+var R = FL === "todos" ? R0 : R0.filter(function (o) { return lanc(o) === FL; });
     pedidos.R = R;
     $("peds").innerHTML = R.length ? R.slice(0, LIM).map(function (o) {
       var data = new Date(o.data).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: TZ });
@@ -1122,6 +1147,7 @@ function mostrar(dados) {    PED = dados.pedidos; INICIO = dados.inicio ? ymd(da
  var tBusca;
   $("busca").addEventListener("input", function (e) { BUSCA = e.target.value; LIM = 15; clearTimeout(tBusca); tBusca = setTimeout(pedidos, 150); });
 $("btnCsv").addEventListener("click", csv);
+  $("fLanc").addEventListener("change", function () { FL = this.value; LIM = 15; pedidos(); });
 $("btnXls").addEventListener("click", excel);
 
     /* ===== Pedido manual ===== */
@@ -1455,6 +1481,8 @@ if (mt) pintaMetas();
       var r = await salvarMan(function (m) { if (v) m[id] = v; else delete m[id]; return m; }, (madu ? "Pedido MAD.U " : "Pedido NEO ") + id, arq, {});
       if (madu) MADU = r; else NEO = r;
       inp.dataset.v = v; btn.textContent = "Salvo ✓";
+      var ped = LINHAS.filter(function (o) { return o.id === id; })[0], det = inp.closest("details");
+if (ped && det) { det.querySelector(".dots").outerHTML = dots(ped); fLancAtualiza(); } + (FL !== "todos" ? " · Lançamento: " + $("fLanc").selectedOptions[0].textContent : "")
     } catch (x) {
       btn.textContent = "OK";
       alert(x.message === "sem-token" ? "Guarde primeiro o token do GitHub na aba Pedido manual." : (MSGM[x.message] || "Não foi possível salvar (" + x.message + ")."));
