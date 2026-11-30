@@ -761,7 +761,7 @@ it += (cnpj
 if (o.desconto) it += "<li><span>Descontos</span><b>− " + BRL.format(o.desconto) + "</b></li>";
       var pf = pctFrete(o);
       if (pf > 0) it += "<li><span>Custo do frete (" + String(pf).replace(".", ",") + "%)</span><b>− " + BRL.format(custoFrete(o)) + "</b></li><li><span>Faturamento após frete</span><b>" + BRL.format(o.valor - custoFrete(o)) + "</b></li>";
-      return "<details class='ped" + (FORA[o.status] ? " canc" : "") + "'><summary><span><b>" + esc(o.id) + "</b><small>" + data + (o.cliente ? " · " + esc(o.cliente) : "") + "</small></span><span class='p2'>" + esc(o.estado || "—") + "<small>" + esc((o.pagamento || "—") + (o.parcelas > 1 ? " em " + o.parcelas + "x" : "")) + "</small></span><span class='v'>" + BRL.format(o.valor) + "<small>" + esc(STATUS[o.status] || o.status) + "</small></span></summary><ul>" + it + "</ul></details>";
+      return "<details class='ped" + (FORA[o.status] ? " canc" : "") + "'><summary><span><b>" + esc(o.id) + "</b>" + dots(o) + "<small>" + data + (o.cliente ? " · " + esc(o.cliente) : "") + "</small></span><span class='p2'>" + esc(o.estado || "—") + "<small>" + esc((o.pagamento || "—") + (o.parcelas > 1 ? " em " + o.parcelas + "x" : "")) + "</small></span><span class='v'>" + BRL.format(o.valor) + "<small>" + esc(STATUS[o.status] || o.status) + "</small></span></summary><ul>" + it + "</ul></details>";
     }).join("") : "<p class='vazio'>Nenhum pedido encontrado.</p>";
     $("btnMais").hidden = R.length <= LIM;
     $("btnMais").textContent = "Mostrar mais (" + (R.length - LIM) + ")";
@@ -996,7 +996,7 @@ async function excel() {
     var fora = Object.keys(VER).filter(function (k) { return !VER[k]; }).map(function (k) { return NOMEST[k]; });
     var temFora = R.some(function (o) { return FORA[o.status]; });
     var gerado = new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: TZ });
-   var nota = "Fonte: VTEX e pedidos manuais · Faturamento após frete = valor do pedido − custo do frete (% por estado) · Gerado em " + gerado + " · " + (fora.length ? "Não inclui: " + fora.join(", ") : "Todos os status incluídos") + (BUSCA.trim() ? " · Busca: “" + BUSCA.trim() + "”" : "") + (temFora ? " · Cancelados e incompletos aparecem em cinza na aba Pedidos" : "");
+   var nota = "Fonte: VTEX e pedidos manuais · Faturamento após frete = valor do pedido − custo do frete (% por estado) · Gerado em " + gerado + " · " + (fora.length ? "Não inclui: " + fora.join(", ") : "Todos os status incluídos") + (BUSCA.trim() ? " · Busca: “" + BUSCA.trim() + "”" : "") + (FL !== "todos" ? " · Lançamento: " + $("fLanc").selectedOptions[0].textContent.replace(/ \(\d+\)$/, "") : "") + (temFora ? " · Cancelados e incompletos aparecem em cinza na aba Pedidos" : "");
     var kl = function (t) { return [[t, K.kl], ["", K.kl]]; };
    var lab = [].concat(kl("FATURAMENTO BRUTO"), kl("FATURAMENTO APÓS FRETE"), kl("PEDIDOS"), kl("TICKET MÉDIO"), kl("UNIDADES VENDIDAS"), kl("MELHOR DIA"));
    var val = [[cent(res.fat), K.kdin], ["", K.kdin], [cent(res.real), K.kdin], ["", K.kdin], [res.n, K.kint], ["", K.kint], [cent(res.tk), K.kdin], ["", K.kdin], [res.un, K.kint], ["", K.kint], [melhor, K.ktxt], ["", K.ktxt]];
@@ -1482,7 +1482,8 @@ if (mt) pintaMetas();
       if (madu) MADU = r; else NEO = r;
       inp.dataset.v = v; btn.textContent = "Salvo ✓";
       var ped = LINHAS.filter(function (o) { return o.id === id; })[0], det = inp.closest("details");
-if (ped && det) { det.querySelector(".dots").outerHTML = dots(ped); fLancAtualiza(); } + (FL !== "todos" ? " · Lançamento: " + $("fLanc").selectedOptions[0].textContent : "")
+if (ped && det) { det.querySelector(".dots").outerHTML = dots(ped); fLancAtualiza(); }
+      
     } catch (x) {
       btn.textContent = "OK";
       alert(x.message === "sem-token" ? "Guarde primeiro o token do GitHub na aba Pedido manual." : (MSGM[x.message] || "Não foi possível salvar (" + x.message + ")."));
