@@ -756,7 +756,8 @@ it += (cnpj
   + li("CEP", o.cep) + li("Rua", o.rua) + li("Número", o.numero) + li("Complemento", o.complemento) + li("Bairro", o.bairro) + li("Cidade", o.cidade) + li("Estado", o.estado)
   + li("Pagamento", o.pagamento ? o.pagamento + (o.parcelas > 1 ? " em " + o.parcelas + "x" : ehCartao(o.pagamento) ? " à vista" : "") : "")
   + li("Envio", o.envio) + li("Transportadora", o.transportadora) + li("Entrega estimada", o.entrega ? br(ymd(o.entrega), 1) : "")
-  + li("ID Pagar.me", o.pagarmeId);
+  + li("ID Pagar.me", o.pagarmeId)
+  + li("Origem (fonte)", o.utmSource) + li("Mídia", o.utmMedium) + li("Campanha", o.utmCampaign);
       if (o.frete) it += "<li><span>Frete</span><b>" + BRL.format(o.frete) + "</b></li>";
 if (o.desconto) it += "<li><span>Descontos</span><b>− " + BRL.format(o.desconto) + "</b></li>";
       var pf = pctFrete(o);
@@ -770,10 +771,10 @@ if (o.desconto) it += "<li><span>Descontos</span><b>− " + BRL.format(o.descont
   function csv() {
     function t(s) { s = String(s == null ? "" : s); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }
     function n(v) { return (v || 0).toFixed(2).replace(".", ","); }
-     var l = ["Pedido;Data;Status;Estado;Pagamento;Parcelas;Cupom;Frete;Descontos;Valor;Itens;Cliente;Documento;Telefone;E-mail;Envio;Transportadora;Entrega estimada;Razão social;Nome fantasia;IE;CEP;Rua;Número;Complemento;Bairro;Cidade;ID Pagar.me;Pedido NEO;Pedido MAD.U;Custo frete %;Custo frete R$;Faturamento após frete"];
+     var l = ["Pedido;Data;Status;Estado;Pagamento;Parcelas;Cupom;Frete;Descontos;Valor;Itens;Cliente;Documento;Telefone;E-mail;Envio;Transportadora;Entrega estimada;Razão social;Nome fantasia;IE;CEP;Rua;Número;Complemento;Bairro;Cidade;ID Pagar.me;Pedido NEO;Pedido MAD.U;Custo frete %;Custo frete R$;Faturamento após frete;Origem (fonte);Mídia;Campanha"];
     pedidos.R.forEach(function (o) {
       l.push([t(o.id), t(new Date(o.data).toLocaleString("pt-BR", { timeZone: TZ })), t(STATUS[o.status] || o.status), t(o.estado), t(o.pagamento), (o.parcelas || 1), t(o.cupom), n(o.frete), n(o.desconto), n(o.valor),
-        t(o.itens.map(function (x) { return x.qtd + "x " + (x.nome || x.ref); }).join(" | ")), t(o.cliente), t(o.documento), t(o.telefone), t(o.email), t(o.envio), t(o.transportadora), t(o.entrega ? br(ymd(o.entrega), 1) : ""), t(o.razaoSocial), t(o.nomeFantasia), t(o.ie), t(o.cep), t(o.rua), t(o.numero), t(o.complemento), t(o.bairro), t(o.cidade), t(o.pagarmeId), t(neoDe(o)), t(maduDe(o)), String(pctFrete(o)).replace(".", ","), n(custoFrete(o)), n(o.valor - custoFrete(o))].join(";"));
+        t(o.itens.map(function (x) { return x.qtd + "x " + (x.nome || x.ref); }).join(" | ")), t(o.cliente), t(o.documento), t(o.telefone), t(o.email), t(o.envio), t(o.transportadora), t(o.entrega ? br(ymd(o.entrega), 1) : ""), t(o.razaoSocial), t(o.nomeFantasia), t(o.ie), t(o.cep), t(o.rua), t(o.numero), t(o.complemento), t(o.bairro), t(o.cidade), t(o.pagarmeId), t(neoDe(o)), t(maduDe(o)), String(pctFrete(o)).replace(".", ","), n(custoFrete(o)), n(o.valor - custoFrete(o)), t(o.utmSource), t(o.utmMedium), t(o.utmCampaign)].join(";"));
     });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob(["\ufeff" + l.join("\r\n")], { type: "text/csv;charset=utf-8" }));
@@ -1045,7 +1046,7 @@ var evolX = xaba(E, { cor: "FFA028", desenho: GM.length > 0, alt: { 1: 38, 4: 30
 var anc2 = GM.map(function (g, i) { return i === 0 ? xancora(i, 8, 3, 17, 20, 0) : xancora(i, 8, 21, 17, 38, 0); });
 
     /* ---- aba Pedidos (cancelados e incompletos em cinza) ---- */
-    var cab = ["Pedido", "Data e hora", "Status", "Valor total", "Custo do frete", "Faturamento após frete", "Estado", "Cidade", "Pagamento", "Parcelas", "Cupom", "Unidades", "Itens do pedido", "Subtotal dos itens", "Frete", "Descontos", "Cliente", "Tipo de documento", "Documento", "Telefone", "E-mail", "CEP", "Rua", "Número", "Complemento", "Bairro", "Envio", "Transportadora", "Entrega estimada", "Pedido MAD.U", "Pedido NEO", "ID Pagar.me", "Razão social", "Nome fantasia", "Inscrição estadual"];
+    var cab = ["Pedido", "Data e hora", "Status", "Valor total", "Custo do frete", "Faturamento após frete", "Estado", "Cidade", "Pagamento", "Parcelas", "Cupom", "Unidades", "Itens do pedido", "Subtotal dos itens", "Frete", "Descontos", "Cliente", "Tipo de documento", "Documento", "Telefone", "E-mail", "CEP", "Rua", "Número", "Complemento", "Bairro", "Envio", "Transportadora", "Entrega estimada", "Pedido MAD.U", "Pedido NEO", "ID Pagar.me", "Razão social", "Nome fantasia", "Inscrição estadual", "Origem (fonte)", "Mídia", "Campanha"];
     var P = [cab.map(function (h) { return [h, K.cab]; })];
     R.forEach(function (o) {
       var cn = !!FORA[o.status], un = 0, sub = 0;
@@ -1055,10 +1056,10 @@ var anc2 = GM.map(function (g, i) { return i === 0 ? xancora(i, 8, 3, 17, 20, 0)
       P.push([tx(o.id), [serial(o.data), cn ? K.cDt : K.dt], tx(STATUS[o.status] || o.status), dn(o.valor), dn(custoFrete(o)), dn(o.valor - custoFrete(o)), tx(o.estado), tx(o.cidade), tx(o.pagamento), [o.parcelas || 1, cn ? K.cInt : K.int], tx(o.cupom), [un, cn ? K.cInt : K.int],
         tx(o.itens.map(function (x) { return x.qtd + "× " + (x.nome || x.ref); }).join(" | ")), dn(sub), dn(o.frete), dn(o.desconto),
         tx(o.cliente), tx(o.tipoDoc), tx(o.documento), tx(o.telefone), tx(o.email), tx(o.cep), tx(o.rua), tx(o.numero), tx(o.complemento), tx(o.bairro), tx(o.envio), tx(o.transportadora),
-        o.entrega ? [serial(o.entrega), cn ? K.cData : K.data] : tx(""), tx(maduDe(o)), tx(neoDe(o)), tx(o.pagarmeId), tx(o.razaoSocial), tx(o.nomeFantasia), tx(o.ie)]);
+        o.entrega ? [serial(o.entrega), cn ? K.cData : K.data] : tx(""), tx(maduDe(o)), tx(neoDe(o)), tx(o.pagarmeId), tx(o.razaoSocial), tx(o.nomeFantasia), tx(o.ie), tx(o.utmSource), tx(o.utmMedium), tx(o.utmCampaign)]);
     });
     var pedidosX = xaba(P, { cor: "111827", cong: 1, congCol: 1, filtro: "A1:" + colL(cab.length - 1) + P.length, alt: { 1: 34 },
-      larg: [22, 17, 24, 15, 15, 17, 9, 18, 18, 9, 14, 10, 60, 17, 12, 14, 26, 12, 18, 16, 28, 11, 30, 9, 16, 18, 14, 16, 16, 14, 14, 22, 26, 22, 18] });
+      larg: [22, 17, 24, 15, 15, 17, 9, 18, 18, 9, 14, 10, 60, 17, 12, 14, 26, 12, 18, 16, 28, 11, 30, 9, 16, 18, 14, 16, 16, 14, 14, 22, 26, 22, 18, 18, 16, 26] });
 
     /* ---- aba Itens vendidos ---- */
     var I = [["#", "Item", "Ref./SKU", "Unidades", "Faturamento", "Preço médio", "% do faturamento"].map(function (h) { return [h, K.cab]; })];
