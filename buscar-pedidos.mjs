@@ -102,6 +102,9 @@ entrega: o.shippingData?.logisticsInfo?.[0]?.shippingEstimateDate || "",
         pagamento: o.paymentData?.transactions?.[0]?.payments?.[0]?.paymentSystemName || "",
         parcelas: o.paymentData?.transactions?.[0]?.payments?.[0]?.installments || 1,
         pagarmeId: (JSON.stringify(o.paymentData || {}).match(/\bor_[A-Za-z0-9]{8,}\b/) || [""])[0],        cupom: o.marketingData?.coupon || "",
+        utmSource: o.marketingData?.utmSource || "",
+        utmMedium: o.marketingData?.utmMedium || "",
+        utmCampaign: o.marketingData?.utmCampaign || "",
         itens: (o.items || []).map(x => ({ ref: x.refId || "", nome: x.name || "", qtd: x.quantity || 0, preco: (x.sellingPrice ?? x.price ?? 0) / 100, imagem: x.imageUrl || "" })),
       });
     }
